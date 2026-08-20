@@ -2,15 +2,10 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
-QUERY AGENT - CONSULTA EM LINGUAGEM NATURAL PARA PLANILHA MBBR-SALR
+QUERY AGENT - CONSULTA EM LINGUAGEM NATURAL E SIMULADOR DINÂMICO MBBR
 =============================================================================
-Este agente permite consultar dados, parâmetros de entrada, variáveis calculadas,
-fórmulas e comparações de cenários da planilha 'Cópia de CÁLCULOS_MBBR-SALR-REV00a 1.xlsm'.
-
-Recursos:
-- Suporte a LLM (Gemini API via google-genai) quando GEMINI_API_KEY estiver presente.
-- Motor de Processamento Semântico e Base de Conhecimento de Engenharia offline integrada.
-- Modo Interativo (CLI) e Modo Linha de Comando (One-shot).
+Suporta perguntas descritivas sobre a planilha e recálculo dinâmico em tempo
+real ao receber novos parâmetros em linguagem natural.
 =============================================================================
 """
 
@@ -24,6 +19,8 @@ from pathlib import Path
 # Garantir UTF-8 no stdout do Windows
 if sys.platform == "win32":
     sys.stdout.reconfigure(encoding="utf-8")
+
+from mbbr_engine import dimensionar_mbbr
 
 EXCEL_FILE = "Cópia de CÁLCULOS_MBBR-SALR-REV00a 1.xlsm"
 JSON_MAPPING_FILE = "excel_mapping.json"
@@ -112,7 +109,96 @@ def load_mapping_data():
     return None
 
 
-def get_llm_response(query: str, context_str: str) -> str:
+def extract_parameters_from_text(text: str) -> dict:
+    """Extrai valores numéricos de parâmetros informados pelo usuário na pergunta."""
+    params = {}
+    
+    # Vazão Q (ex: vazao 12000, Q = 10000, 8000 m3/d)
+    q_match = re.search(r'(?:vaz[aã]o|q\b|fluxo)\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)', text, re.IGNORECASE)
+    if q_match:
+        val = float(q_match.group(1).replace(',', '.'))
+        if val > 0:
+            params['Q'] = val
+            
+    # Temperatura T (ex: temp 18, 12 graus, 15ºC, temperatura de 14)
+    t_match = re.search(r'(?:temp(?:eratura)?|t\b)\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)\s*(?:ºc|c|graus)?', text, re.IGNORECASE)
+    if t_match:
+        val = float(t_match.group(1).replace(',', '.'))
+        if 0 < val < 60:
+            params['Temp'] = val
+            
+    # DBO (ex: dbo 300, dbo de 250, dbo in = 400)
+    dbo_match = re.search(r'dbo(?:5)?(?:\s*(?:in|entrada|afluente))?\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)', text, re.IGNORECASE)
+    if dbo_match:
+        val = float(dbo_match.group(1).replace(',', '.'))
+        if val > 10:
+            params['DBO_in'] = val
+
+    # Amônia (ex: amonia 60, am_in 45)
+    am_match = re.search(r'(?:am[oô]nia|nh4|am_in)\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)', text, re.IGNORECASE)
+    if am_match:
+        val = float(am_match.group(1).replace(',', '.'))
+        if val > 0:
+            params['Am_in'] = val
+            
+    # AP_m / Biomídia (ex: biomidia 900, ap_m = 650, midia 800)
+    ap_match = re.search(r'(?:ap_m|biom[ií]dia|m[ií]dia|area protegida)\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)', text, re.IGNORECASE)
+    if ap_match:
+        val = float(ap_match.group(1).replace(',', '.'))
+        if val > 100:
+            params['AP_m'] = val
+
+    # Taxa de enchimento Fr (ex: enchimento 50%, fr = 55)
+    fr_match = re.search(r'(?:enchimento|fr|filling)\s*(?:=|de|para|:)?\s*(\d+(?:[.,]\d+)?)\s*%?', text, re.IGNORECASE)
+    if fr_match:
+        val = float(fr_match.group(1).replace(',', '.'))
+        if 10 <= val <= 80:
+            params['Fr'] = val
+
+    return params
+
+
+def simulate_and_format_scenario(extracted_params: dict) -> str:
+    """Executa o recálculo dinâmico e formata um relatório comparativo."""
+    # Executar dimensionamento dinâmico
+    res = dimensionar_mbbr(**extracted_params)
+    inp = res["inputs"]
+    
+    # Baseline CEN 03 (20ºC padrão)
+    base = dimensionar_mbbr(Temp=20.0)
+
+    lines = []
+    lines.append(f"# 🎛️ Simulação Dinâmica de Dimensionamento MBBR\n")
+    lines.append("Parâmetros personalizados identificados na sua consulta e recalculados pelo motor cinético:\n")
+
+    lines.append("### ⚙️ Parâmetros Adotados na Simulação")
+    lines.append(f"- **Vazão Afluente ($Q$):** `{inp['Q']:,.2f} m³/dia` ({inp['Q']/86.4:,.2f} L/s)")
+    lines.append(f"- **Temperatura de Projeto ($T$):** `{inp['Temp']:.1f} ºC`")
+    lines.append(f"- **DBO Afluente ($DBO_{{in}}$):** `{inp['DBO_in']:.2f} mg/L` (Meta Efluente: `{inp['DBO_out']:.2f} mg/L`)")
+    lines.append(f"- **Biomídia ($AP_m$):** `{inp['AP_m']:.0f} m²/m³` | **Taxa de Enchimento ($Fr$):** `{inp['Fr']:.0f}%`")
+    lines.append(f"- **Taxa $SALR_{{DBO}}$ Corrigida ($T$):** `{res['taxas_corrigidas']['SALR_DBO_T']:.2f} g/m²·dia`\n")
+
+    lines.append("### 📊 Resultados do Dimensionamento Recalculado")
+    lines.append("| Item Calculado | Unidade | Cenário Simulado | Cenário Base (20ºC) | Variação (%) |")
+    lines.append("| :--- | :---: | :---: | :---: | :---: |")
+    
+    var_area = ((res['areas_m2']['Area_Global'] / base['areas_m2']['Area_Global']) - 1.0) * 100.0
+    var_midia = ((res['volumes_midia_m3']['VolTotal_Midia'] / base['volumes_midia_m3']['VolTotal_Midia']) - 1.0) * 100.0
+    var_tanque = ((res['volumes_tanques_m3']['VolTotal_Tanques'] / base['volumes_tanques_m3']['VolTotal_Tanques']) - 1.0) * 100.0
+
+    lines.append(f"| **Área Total Requerida** | $m^2$ | **`{res['areas_m2']['Area_Global']:,.2f}`** | `{base['areas_m2']['Area_Global']:,.2f}` | `{var_area:+.1f}%` |")
+    lines.append(f"| **Volume Total de Mídia** | $m^3$ | **`{res['volumes_midia_m3']['VolTotal_Midia']:,.2f}`** | `{base['volumes_midia_m3']['VolTotal_Midia']:,.2f}` | `{var_midia:+.1f}%` |")
+    lines.append(f"| **Volume Útil de Tanques** | $m^3$ | **`{res['volumes_tanques_m3']['VolTotal_Tanques']:,.2f}`** | `{base['volumes_tanques_m3']['VolTotal_Tanques']:,.2f}` | `{var_tanque:+.1f}%` |")
+    lines.append(f"| **Tempo de Detenção (TDH)** | horas | **`{res['desempenho']['TDH_horas']:.2f}`** | `{base['desempenho']['TDH_horas']:.2f}` | - |")
+    lines.append(f"| **Status de Validação SALR** | - | **`{res['desempenho']['verificacao_salr']}`** | OK | - |")
+
+    lines.append("\n> **Diagnóstico:** O reator requer **" + f"{res['volumes_tanques_m3']['VolTotal_Tanques']:,.2f} m³" + 
+                 f"** de volume total com **{res['volumes_midia_m3']['VolTotal_Midia']:,.2f} m³** de elementos carreadores.")
+
+    return "\n".join(lines)
+
+
+def get_llm_response(query_text: str, context_str: str) -> str:
     """Tenta responder usando o Google GenAI SDK (Gemini API) se a chave estiver configurada."""
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -133,7 +219,7 @@ def get_llm_response(query: str, context_str: str) -> str:
 {context_str}
 
 Pergunta do Usuário:
-{query}
+{query_text}
 """
         response = client.models.generate_content(
             model="gemini-2.5-flash",
@@ -141,45 +227,49 @@ Pergunta do Usuário:
             config={"system_instruction": system_instruction}
         )
         return response.text
-    except Exception as e:
-        # Se falhar a chamada do LLM, faremos o fallback para o motor semântico
+    except Exception:
         return None
 
 
-def semantic_engine_response(query: str, mapping_data: dict) -> str:
-    """Motor especialista semântico de resposta direta offline."""
-    q = query.lower().strip()
+def semantic_engine_response(user_query: str, mapping_data: dict) -> str:
+    """Motor especialista semântico de resposta direta offline com recálculo dinâmico."""
+    q = user_query.lower().strip()
+
+    # 1. Verificar se o usuário informou novos parâmetros numéricos para simular
+    extracted = extract_parameters_from_text(user_query)
+    if extracted:
+        return simulate_and_format_scenario(extracted)
     
-    # 1. Pergunta sobre variáveis de entrada e saída (pergunta solicitada)
+    # 2. Pergunta sobre variáveis de entrada e saída
     if ("entrada" in q or "input" in q) and ("saida" in q or "saída" in q or "calculado" in q or "resultado" in q or "parametro" in q or "vari" in q):
         return format_inputs_and_outputs_summary()
 
-    # 2. Pergunta apenas sobre variáveis de entrada
+    # 3. Pergunta apenas sobre variáveis de entrada
     if "entrada" in q or "input" in q or "dados de entrada" in q:
         return format_inputs_summary()
 
-    # 3. Pergunta apenas sobre parâmetros de saída / resultados
-    if "saida" in q or "saída" in q or "resultado" in q or "output" in q or "volume" in q and "tanque" in q:
+    # 4. Pergunta apenas sobre parâmetros de saída / resultados
+    if "saida" in q or "saída" in q or "resultado" in q or "output" in q or ("volume" in q and "tanque" in q):
         return format_outputs_summary()
 
-    # 4. Pergunta sobre cenários / comparativo
+    # 5. Pergunta sobre cenários / comparativo
     if "cenario" in q or "cenário" in q or "cen 01" in q or "cen 02" in q or "cen 03" in q or "resumo" in q:
         return format_scenarios_comparison(mapping_data)
 
-    # 5. Pergunta sobre referências / literatura / autores / teses
+    # 6. Pergunta sobre referências / literatura / autores / teses
     if "referencia" in q or "referência" in q or "odegaard" in q or "ødegaard" in q or "metcalf" in q or "bengtson" in q or "autor" in q or "bibliografia" in q or "theta" in q or "teta" in q or "arrhenius" in q:
         return format_references_summary()
 
-    # 6. Pergunta sobre SALR / metodologia / fórmula / cálculo
+    # 7. Pergunta sobre SALR / metodologia / fórmula / cálculo
     if "salr" in q or "formula" in q or "fórmula" in q or "calculo" in q or "cálculo" in q or "como funciona" in q:
         return format_methodology_summary()
 
-    # 7. Pergunta sobre biomídia / mídia / área protegida / filling ratio / enchimento
+    # 8. Pergunta sobre biomídia / mídia / área protegida / filling ratio / enchimento
     if "biomidia" in q or "biomídia" in q or "mídia" in q or "midia" in q or "ap_m" in q or "enchimento" in q or "filling" in q:
         return format_media_summary()
 
-    # 8. Busca genérica / termo não mapeado especificamente
-    return format_general_search(query, mapping_data)
+    # 9. Busca genérica / termo não mapeado especificamente
+    return format_general_search(user_query, mapping_data)
 
 
 def format_inputs_and_outputs_summary() -> str:
@@ -257,20 +347,24 @@ def format_outputs_summary() -> str:
 
 
 def format_scenarios_comparison(mapping_data: dict) -> str:
+    c1 = dimensionar_mbbr(Temp=14.0)
+    c2 = dimensionar_mbbr(Temp=15.0)
+    c3 = dimensionar_mbbr(Temp=20.0)
+
     lines = [
         "# 📊 Comparativo dos Cenários Calculados na Planilha\n",
         "A planilha contém 3 cenários de projeto com vazão $Q = 8.956,22\\text{ m}^3/\\text{dia}$ ($103,66\\text{ L/s}$):\n",
         "| Parâmetro | Unidade | CEN 01 (Inverno 14ºC) | CEN 02 (Intermediário 15ºC) | CEN 03 (Projeto 20ºC) |",
         "| :--- | :---: | :---: | :---: | :---: |",
-        "| **Temperatura de Projeto** | ºC | **14,0** | **15,0** | **20,0** |",
-        "| **Vazão Afluente (Q)** | m³/dia | `8.956,22` | `8.956,22` | `8.956,22` |",
-        "| **DBO Entrada / Saída** | mg/L | `287,15` / `20,0` | `287,15` / `20,0` | `287,15` / `20,0` |",
-        "| **Amônia Entrada / Saída** | mg/L | `50,60` / `20,0` | `50,60` / `20,0` | `50,60` / `20,0` |",
-        "| **Modo Operacional** | - | *Apenas DBO* | *Apenas DBO* | *Apenas DBO* |",
-        "| **SALR DBO Corrigido (T)** | g/m²·d | `5,53` | `5,75` | `7,00` |",
-        "| **Área Total Requerida** | m² | **464.874,54** | **446.994,75** | **367.397,10** |",
-        "| **Volume Total de Mídia** | m³ | **546,91** | **525,88** | **432,23** |",
-        "| **Volume Total de Tanques** | m³ | **911,52** | **876,46** | **720,39** |",
+        f"| **Temperatura de Projeto** | ºC | **14,0** | **15,0** | **20,0** |",
+        f"| **Vazão Afluente (Q)** | m³/dia | `8.956,22` | `8.956,22` | `8.956,22` |",
+        f"| **DBO Entrada / Saída** | mg/L | `287,15` / `20,0` | `287,15` / `20,0` | `287,15` / `20,0` |",
+        f"| **Amônia Entrada / Saída** | mg/L | `50,60` / `20,0` | `50,60` / `20,0` | `50,60` / `20,0` |",
+        f"| **Modo Operacional** | - | *Apenas DBO* | *Apenas DBO* | *Apenas DBO* |",
+        f"| **SALR DBO Corrigido (T)** | g/m²·d | `{c1['taxas_corrigidas']['SALR_DBO_T']:.2f}` | `{c2['taxas_corrigidas']['SALR_DBO_T']:.2f}` | `{c3['taxas_corrigidas']['SALR_DBO_T']:.2f}` |",
+        f"| **Área Total Requerida** | m² | **`{c1['areas_m2']['Area_Global']:,.2f}`** | **`{c2['areas_m2']['Area_Global']:,.2f}`** | **`{c3['areas_m2']['Area_Global']:,.2f}`** |",
+        f"| **Volume Total de Mídia** | m³ | **`{c1['volumes_midia_m3']['VolTotal_Midia']:,.2f}`** | **`{c2['volumes_midia_m3']['VolTotal_Midia']:,.2f}`** | **`{c3['volumes_midia_m3']['VolTotal_Midia']:,.2f}`** |",
+        f"| **Volume Total de Tanques** | m³ | **`{c1['volumes_tanques_m3']['VolTotal_Tanques']:,.2f}`** | **`{c2['volumes_tanques_m3']['VolTotal_Tanques']:,.2f}`** | **`{c3['volumes_tanques_m3']['VolTotal_Tanques']:,.2f}`** |",
         "",
         "> **Nota Cinética:** Conforme a temperatura reduz de 20ºC para 14ºC, a atividade biológica diminui (SALR passa de 7,00 para 5,53 g/m²·d), "
         "exigindo um aumento de **+26,5%** no volume do reator e biomídia para garantir o mesmo efluente tratado."
@@ -335,9 +429,9 @@ def format_media_summary() -> str:
     return "\n".join(lines)
 
 
-def format_general_search(query: str, mapping_data: dict) -> str:
+def format_general_search(user_query: str, mapping_data: dict) -> str:
     """Busca em texto e nas células quando a consulta for aberta."""
-    terms = [t for t in re.split(r'\W+', query.lower()) if len(t) > 2]
+    terms = [t for t in re.split(r'\W+', user_query.lower()) if len(t) > 2]
     matched_cells = []
     
     if mapping_data and "sheets" in mapping_data:
@@ -354,15 +448,16 @@ def format_general_search(query: str, mapping_data: dict) -> str:
                     matched_cells.append(f"- **Aba `{sname}`** Célula `{fc['cell']}`: **{fc['label']}** | Fórmula: `{fc['formula']}` (Valor: `{fc['cached_value']}`)")
 
     if matched_cells:
-        lines = [f"# 🔍 Resultados encontrados para a consulta: *\"{query}\"*\n"]
+        lines = [f"# 🔍 Resultados encontrados para a consulta: *\"{user_query}\"*\n"]
         lines.extend(matched_cells[:20])
         return "\n".join(lines)
 
     return (
-        f"# 💬 Consulta: *\"{query}\"*\n\n"
+        f"# 💬 Consulta: *\"{user_query}\"*\n\n"
         "Não foram encontradas correspondências exatas diretas. Tente perguntar sobre:\n"
         "- *Variáveis de entrada e saída*\n"
         "- *Comparativo entre cenários (CEN 01, CEN 02, CEN 03)*\n"
+        "- *Simulação com novos parâmetros (ex: 'vazao 12000 e temp 18')*\n"
         "- *Metodologia SALR e fórmulas*\n"
         "- *Biomídia, AP_m e taxa de enchimento (Fr)*\n"
         "- *Referências bibliográficas (Ødegaard, Metcalf & Eddy, Bengtson)*"
@@ -373,7 +468,12 @@ def query(user_question: str) -> str:
     """Função principal de consulta."""
     mapping_data = load_mapping_data()
     
-    # Montar contexto para caso de chamada com LLM
+    # 1. Se contém novos parâmetros numéricos na pergunta, simular dinamicamente
+    extracted = extract_parameters_from_text(user_question)
+    if extracted:
+        return simulate_and_format_scenario(extracted)
+
+    # 2. Tentar LLM se chave configurada
     context_str = ""
     if mapping_data:
         context_str = (
@@ -382,13 +482,11 @@ def query(user_question: str) -> str:
             f"Cenários disponíveis: CEN 01 (14ºC), CEN 02 (15ºC), CEN 03 (20ºC)\n"
             f"Conhecimento MBBR: {json.dumps(KNOWLEDGE_BASE, ensure_ascii=False, indent=1)}"
         )
-
-    # 1. Tentar LLM se chave configurada
     llm_resp = get_llm_response(user_question, context_str)
     if llm_resp:
         return llm_resp
 
-    # 2. Executar Motor Semântico Especialista Offline
+    # 3. Executar Motor Semântico Especialista Offline
     return semantic_engine_response(user_question, mapping_data)
 
 
@@ -397,7 +495,10 @@ def interactive_cli():
     print("=" * 75)
     print("🤖 AGENTE DE CONSULTA MBBR-SALR (Antigravity IDE)")
     print("=" * 75)
-    print("Consulte em linguagem natural qualquer informação da planilha de cálculo.")
+    print("Consulte em linguagem natural qualquer informação ou simule novos cenários.")
+    print("Exemplos de simulação:")
+    print("  'e se a vazão for 12000 m3/d e temperatura 18ºC?'")
+    print("  'calcule com dbo de 350 e temp de 15'")
     print("Comandos especiais:")
     print("  :entradas   -> Lista todas as variáveis de entrada")
     print("  :saidas     -> Lista todos os parâmetros calculados de saída")
@@ -408,7 +509,7 @@ def interactive_cli():
 
     while True:
         try:
-            user_input = input("\n🗣️  Pergunta: ").strip()
+            user_input = input("\n🗣️  Pergunta / Parâmetros: ").strip()
             if not user_input:
                 continue
 
@@ -434,7 +535,7 @@ def interactive_cli():
 
 def main():
     parser = argparse.ArgumentParser(description="Agente de Consulta em Linguagem Natural para Planilha MBBR")
-    parser.add_argument("query", nargs="*", help="Pergunta em linguagem natural a ser consultada")
+    parser.add_argument("query", nargs="*", help="Pergunta ou novos parâmetros para simulação")
     args = parser.parse_args()
 
     if args.query:
