@@ -354,7 +354,7 @@ def format_scenarios_comparison(mapping_data: dict) -> str:
     lines = [
         "# 📊 Comparativo dos Cenários Calculados na Planilha\n",
         "A planilha contém 3 cenários de projeto com vazão $Q = 8.956,22\\text{ m}^3/\\text{dia}$ ($103,66\\text{ L/s}$):\n",
-        "| Parâmetro | Unidade | CEN 01 (Inverno 14ºC) | CEN 02 (Intermediário 15ºC) | CEN 03 (Projeto 20ºC) |",
+        "| Parâmetro | Unidade | CEN 01 | CEN 02 | CEN 03 |",
         "| :--- | :---: | :---: | :---: | :---: |",
         f"| **Temperatura de Projeto** | ºC | **14,0** | **15,0** | **20,0** |",
         f"| **Vazão Afluente (Q)** | m³/dia | `8.956,22` | `8.956,22` | `8.956,22` |",
@@ -370,6 +370,7 @@ def format_scenarios_comparison(mapping_data: dict) -> str:
         "exigindo um aumento de **+26,5%** no volume do reator e biomídia para garantir o mesmo efluente tratado."
     ]
     return "\n".join(lines)
+
 
 
 def format_references_summary() -> str:

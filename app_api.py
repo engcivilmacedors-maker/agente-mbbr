@@ -184,7 +184,7 @@ def get_scenarios():
         "total_cenarios": 3,
         "cenarios": [
             {
-                "cenario": "CEN 01 (Inverno)",
+                "cenario": "CEN 01",
                 "temperatura_c": 14.0,
                 "vazao_m3_dia": 8956.22,
                 "salr_dbo_g_m2_d": c1["taxas_corrigidas"]["SALR_DBO_T"],
@@ -193,7 +193,7 @@ def get_scenarios():
                 "volume_tanques_total_m3": c1["volumes_tanques_m3"]["VolTotal_Tanques"]
             },
             {
-                "cenario": "CEN 02 (Intermediário)",
+                "cenario": "CEN 02",
                 "temperatura_c": 15.0,
                 "vazao_m3_dia": 8956.22,
                 "salr_dbo_g_m2_d": c2["taxas_corrigidas"]["SALR_DBO_T"],
@@ -202,7 +202,7 @@ def get_scenarios():
                 "volume_tanques_total_m3": c2["volumes_tanques_m3"]["VolTotal_Tanques"]
             },
             {
-                "cenario": "CEN 03 (Projeto Padrão)",
+                "cenario": "CEN 03",
                 "temperatura_c": 20.0,
                 "vazao_m3_dia": 8956.22,
                 "salr_dbo_g_m2_d": c3["taxas_corrigidas"]["SALR_DBO_T"],
@@ -212,6 +212,7 @@ def get_scenarios():
             }
         ]
     }
+
 
 
 @app.get(

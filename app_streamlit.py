@@ -84,7 +84,7 @@ def get_default_scenarios():
     return [
         {
             "id": "CEN_01",
-            "nome": "CEN 01 (Inverno 14ºC)",
+            "nome": "CEN 01",
             "params": {
                 "Q": 8956.224, "Temp": 14.0, "OD_Anox": 0.0, "Ko": 0.2,
                 "DBO_in": 287.15, "DBO_out": 20.0, "SALR_DBO_20": 7.0, "Theta_DBO": 1.04,
@@ -95,7 +95,7 @@ def get_default_scenarios():
         },
         {
             "id": "CEN_02",
-            "nome": "CEN 02 (Intermediário 15ºC)",
+            "nome": "CEN 02",
             "params": {
                 "Q": 8956.224, "Temp": 15.0, "OD_Anox": 0.0, "Ko": 0.2,
                 "DBO_in": 287.15, "DBO_out": 20.0, "SALR_DBO_20": 7.0, "Theta_DBO": 1.04,
@@ -106,7 +106,7 @@ def get_default_scenarios():
         },
         {
             "id": "CEN_03",
-            "nome": "CEN 03 (Projeto Padrão 20ºC)",
+            "nome": "CEN 03",
             "params": {
                 "Q": 8956.224, "Temp": 20.0, "OD_Anox": 0.0, "Ko": 0.2,
                 "DBO_in": 287.15, "DBO_out": 20.0, "SALR_DBO_20": 7.0, "Theta_DBO": 1.04,
@@ -116,6 +116,7 @@ def get_default_scenarios():
             }
         }
     ]
+
 
 if "scenarios" not in st.session_state:
     st.session_state.scenarios = get_default_scenarios()
