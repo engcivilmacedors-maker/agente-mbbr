@@ -1,0 +1,4797 @@
+{
+  "file_name": "Cópia de CÁLCULOS_MBBR-SALR-REV00a 1.xlsm",
+  "sheets": [
+    {
+      "sheet_name": "FOLHA DE ROSTO",
+      "state": "visible",
+      "max_row": 1,
+      "max_column": 1,
+      "tables": [],
+      "merged_ranges": [],
+      "validations": [],
+      "input_cells": [],
+      "formula_cells": [],
+      "header_candidates": []
+    },
+    {
+      "sheet_name": "NOTAS E REFERÊNCIAS",
+      "state": "visible",
+      "max_row": 29,
+      "max_column": 9,
+      "tables": [],
+      "merged_ranges": [
+        "E12:F12",
+        "E20:F20",
+        "E16:F16",
+        "E15:F15",
+        "E19:F19",
+        "B15:B22",
+        "C15:C22",
+        "E22:F22",
+        "D15:D22",
+        "E13:F13",
+        "E14:F14",
+        "E17:F17",
+        "E18:F18",
+        "E21:F21"
+      ],
+      "validations": [],
+      "input_cells": [
+        {
+          "cell": "C13",
+          "row": 13,
+          "col": 3,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Remoção de DBO / matéria orgânica carbonácea",
+          "number_format": "General"
+        },
+        {
+          "cell": "C14",
+          "row": 14,
+          "col": 3,
+          "value": 1.07,
+          "data_type": "float",
+          "label": "Nitrificação / remoção de NH₄-N",
+          "number_format": "General"
+        },
+        {
+          "cell": "C15",
+          "row": 15,
+          "col": 3,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Desnitrificação",
+          "number_format": "General"
+        }
+      ],
+      "formula_cells": [],
+      "header_candidates": [
+        {
+          "cell": "B2",
+          "row": 2,
+          "col": 2,
+          "text": "Processo / Aplicação Alvo"
+        },
+        {
+          "cell": "C2",
+          "row": 2,
+          "col": 3,
+          "text": "Parâmetro de Controle"
+        },
+        {
+          "cell": "D2",
+          "row": 2,
+          "col": 4,
+          "text": "SALR_max Típica (g/m²·dia)"
+        },
+        {
+          "cell": "E2",
+          "row": 2,
+          "col": 5,
+          "text": "Comentário Cinético Importante"
+        },
+        {
+          "cell": "F2",
+          "row": 2,
+          "col": 6,
+          "text": "Referências Principais"
+        },
+        {
+          "cell": "G2",
+          "row": 2,
+          "col": 7,
+          "text": "Eficiência provável de remoção"
+        },
+        {
+          "cell": "H2",
+          "row": 2,
+          "col": 8,
+          "text": "Comentários sobre as eficiências esperadas"
+        },
+        {
+          "cell": "I2",
+          "row": 2,
+          "col": 9,
+          "text": "Referências Principais das eficiências esperadas"
+        },
+        {
+          "cell": "B3",
+          "row": 3,
+          "col": 2,
+          "text": "DBO alta taxa / roughing"
+        },
+        {
+          "cell": "C3",
+          "row": 3,
+          "col": 3,
+          "text": "DBO ou DQO biodegradável"
+        },
+        {
+          "cell": "D3",
+          "row": 3,
+          "col": 4,
+          "text": "15 a 25"
+        },
+        {
+          "cell": "F3",
+          "row": 3,
+          "col": 6,
+          "text": "Ødegaard (2006); WEF MOP 35 (2010)"
+        },
+        {
+          "cell": "G3",
+          "row": 3,
+          "col": 7,
+          "text": "70 a 85%"
+        },
+        {
+          "cell": "H3",
+          "row": 3,
+          "col": 8,
+          "text": "Operação em alta carga para remoção inicial de matéria orgânica"
+        },
+        {
+          "cell": "I3",
+          "row": 3,
+          "col": 9,
+          "text": "WEF MOP 35; Ødegaard (2006)"
+        },
+        {
+          "cell": "B4",
+          "row": 4,
+          "col": 2,
+          "text": "DBO secundário convencional"
+        },
+        {
+          "cell": "C4",
+          "row": 4,
+          "col": 3,
+          "text": "DBO5"
+        },
+        {
+          "cell": "D4",
+          "row": 4,
+          "col": 4,
+          "text": "8 a 15"
+        },
+        {
+          "cell": "F4",
+          "row": 4,
+          "col": 6,
+          "text": "WEF MOP 35 (2010); Metcalf & Eddy (2014)"
+        },
+        {
+          "cell": "G4",
+          "row": 4,
+          "col": 7,
+          "text": "85 a 95%"
+        },
+        {
+          "cell": "H4",
+          "row": 4,
+          "col": 8,
+          "text": "Tratamento secundário municipal com remoção carbonácea predominante"
+        },
+        {
+          "cell": "I4",
+          "row": 4,
+          "col": 9,
+          "text": "WEF MOP 35; Bengtson"
+        },
+        {
+          "cell": "B5",
+          "row": 5,
+          "col": 2,
+          "text": "DBO baixa carga / polimento"
+        },
+        {
+          "cell": "C5",
+          "row": 5,
+          "col": 3,
+          "text": "DBO residual"
+        },
+        {
+          "cell": "D5",
+          "row": 5,
+          "col": 4,
+          "text": "2 a 8"
+        },
+        {
+          "cell": "F5",
+          "row": 5,
+          "col": 6,
+          "text": "Metcalf & Eddy (2014); Bengtson (2017)"
+        },
+        {
+          "cell": "G5",
+          "row": 5,
+          "col": 7,
+          "text": "90 a 98%"
+        },
+        {
+          "cell": "H5",
+          "row": 5,
+          "col": 8,
+          "text": "Etapa de acabamento ou proteção de estágio nitrificante posterior"
+        },
+        {
+          "cell": "I5",
+          "row": 5,
+          "col": 9,
+          "text": "WEF MOP 35; Bengtson"
+        },
+        {
+          "cell": "B6",
+          "row": 6,
+          "col": 2,
+          "text": "Remoção de Matéria Orgânica"
+        },
+        {
+          "cell": "C6",
+          "row": 6,
+          "col": 3,
+          "text": "DBO5 aplicada ao mesmo estágio que deve nitrificar"
+        },
+        {
+          "cell": "D6",
+          "row": 6,
+          "col": 4,
+          "text": "3 a 6"
+        },
+        {
+          "cell": "E6",
+          "row": 6,
+          "col": 5,
+          "text": "Não usar SALR de alta taxa se houver meta de NH4-N no mesmo estágio."
+        },
+        {
+          "cell": "F6",
+          "row": 6,
+          "col": 6,
+          "text": "Ødegaard (2006); WEF (2010); Metcalf & Eddy/AECOM (2014)"
+        },
+        {
+          "cell": "G6",
+          "row": 6,
+          "col": 7,
+          "text": "80 a 95%"
+        },
+        {
+          "cell": "H6",
+          "row": 6,
+          "col": 8,
+          "text": "Controle de crescimento heterotrófico para preservar atividade nitrificante"
+        },
+        {
+          "cell": "I6",
+          "row": 6,
+          "col": 9,
+          "text": "Ødegaard (2006); Bio-Fil Design Considerations"
+        },
+        {
+          "cell": "B7",
+          "row": 7,
+          "col": 2,
+          "text": "Nitrificação Aeróbia"
+        },
+        {
+          "cell": "C7",
+          "row": 7,
+          "col": 3,
+          "text": "NH4-N aplicado/removido"
+        },
+        {
+          "cell": "D7",
+          "row": 7,
+          "col": 4,
+          "text": "1,0 a 2,0"
+        },
+        {
+          "cell": "E7",
+          "row": 7,
+          "col": 5,
+          "text": "Verificar temperatura, OD, alcalinidade e competição com DBO."
+        },
+        {
+          "cell": "F7",
+          "row": 7,
+          "col": 6,
+          "text": "Rusten, Hem e Ødegaard (1995); Rusten et al. (2006); Ødegaard (2006)"
+        },
+        {
+          "cell": "G7",
+          "row": 7,
+          "col": 7,
+          "text": "70 a 95%"
+        },
+        {
+          "cell": "I7",
+          "row": 7,
+          "col": 9,
+          "text": "Ødegaard (2006); Rusten & Ødegaard (2023)"
+        },
+        {
+          "cell": "B8",
+          "row": 8,
+          "col": 2,
+          "text": "Nitrificação de Polimento"
+        },
+        {
+          "cell": "C8",
+          "row": 8,
+          "col": 3,
+          "text": "NH4-N residual em baixa concentração"
+        },
+        {
+          "cell": "D8",
+          "row": 8,
+          "col": 4,
+          "text": "0,5 a 1,0"
+        },
+        {
+          "cell": "E8",
+          "row": 8,
+          "col": 5,
+          "text": "Usar quando há meta rigorosa de NH4-N final, tipicamente < 2 mgN/L."
+        },
+        {
+          "cell": "F8",
+          "row": 8,
+          "col": 6,
+          "text": "WEF (2010); Metcalf & Eddy/AECOM (2014); Bengtson (2017)"
+        },
+        {
+          "cell": "G8",
+          "row": 8,
+          "col": 7,
+          "text": "90 a 99%"
+        },
+        {
+          "cell": "H8",
+          "row": 8,
+          "col": 8,
+          "text": "Aplicada quando há meta rigorosa de amônia residual"
+        },
+        {
+          "cell": "I8",
+          "row": 8,
+          "col": 9,
+          "text": "Rusten & Ødegaard (2023); Bengtson"
+        },
+        {
+          "cell": "B9",
+          "row": 9,
+          "col": 2,
+          "text": "Pré-Desnitrificação (Anóxica)"
+        },
+        {
+          "cell": "C9",
+          "row": 9,
+          "col": 3,
+          "text": "NOx-N em zona anóxica com carbono interno"
+        },
+        {
+          "cell": "D9",
+          "row": 9,
+          "col": 4,
+          "text": "1,5 a 3,0"
+        },
+        {
+          "cell": "E9",
+          "row": 9,
+          "col": 5,
+          "text": "Controlar OD recirculado e disponibilidade de carbono biodegradável."
+        },
+        {
+          "cell": "F9",
+          "row": 9,
+          "col": 6,
+          "text": "Ødegaard (2006); WEF (2010); Rusten e Ødegaard (2023)"
+        },
+        {
+          "cell": "G9",
+          "row": 9,
+          "col": 7,
+          "text": "50 a 80%"
+        },
+        {
+          "cell": "H9",
+          "row": 9,
+          "col": 8,
+          "text": "Limitada pela disponibilidade de carbono facilmente biodegradável"
+        },
+        {
+          "cell": "I9",
+          "row": 9,
+          "col": 9,
+          "text": "Ødegaard (2006); WEF MOP 35"
+        },
+        {
+          "cell": "B10",
+          "row": 10,
+          "col": 2,
+          "text": "Pós-Desnitrificação (Anóxica)"
+        },
+        {
+          "cell": "C10",
+          "row": 10,
+          "col": 3,
+          "text": "NOx-N em zona anóxica com carbono externo"
+        },
+        {
+          "cell": "D10",
+          "row": 10,
+          "col": 4,
+          "text": "4,0 a 7,0"
+        },
+        {
+          "cell": "E10",
+          "row": 10,
+          "col": 5,
+          "text": "Depende fortemente da fonte externa de carbono e do controle de OD."
+        },
+        {
+          "cell": "F10",
+          "row": 10,
+          "col": 6,
+          "text": "Ødegaard (2006); WEF (2010); Rusten e Ødegaard (2023)"
+        },
+        {
+          "cell": "G10",
+          "row": 10,
+          "col": 7,
+          "text": "70 a 95%"
+        },
+        {
+          "cell": "H10",
+          "row": 10,
+          "col": 8,
+          "text": "Utilização de fonte externa de carbono (metanol, etanol, acetato etc.)"
+        },
+        {
+          "cell": "I10",
+          "row": 10,
+          "col": 9,
+          "text": "WEF MOP 35; estudos de desnitrificação MBBR"
+        },
+        {
+          "cell": "B12",
+          "row": 12,
+          "col": 2,
+          "text": "Processo"
+        },
+        {
+          "cell": "C12",
+          "row": 12,
+          "col": 3,
+          "text": "θ recomendado"
+        },
+        {
+          "cell": "D12",
+          "row": 12,
+          "col": 4,
+          "text": "Faixa usual"
+        },
+        {
+          "cell": "E12",
+          "row": 12,
+          "col": 5,
+          "text": "Comentário"
+        },
+        {
+          "cell": "B13",
+          "row": 13,
+          "col": 2,
+          "text": "Remoção de DBO / matéria orgânica carbonácea"
+        },
+        {
+          "cell": "D13",
+          "row": 13,
+          "col": 4,
+          "text": "1,03 a 1,06"
+        },
+        {
+          "cell": "B14",
+          "row": 14,
+          "col": 2,
+          "text": "Nitrificação / remoção de NH₄-N"
+        },
+        {
+          "cell": "D14",
+          "row": 14,
+          "col": 4,
+          "text": "1,06 a 1,08"
+        },
+        {
+          "cell": "B15",
+          "row": 15,
+          "col": 2,
+          "text": "Desnitrificação"
+        },
+        {
+          "cell": "D15",
+          "row": 15,
+          "col": 4,
+          "text": "1,03 a 1,06"
+        },
+        {
+          "cell": "E16",
+          "row": 16,
+          "col": 5,
+          "text": "- é realizada por bactérias heterotróficas;"
+        },
+        {
+          "cell": "E17",
+          "row": 17,
+          "col": 5,
+          "text": "- a cinética é mais rápida;"
+        },
+        {
+          "cell": "E18",
+          "row": 18,
+          "col": 5,
+          "text": "- frequentemente o fator limitante não é a velocidade biológica, mas:"
+        },
+        {
+          "cell": "E19",
+          "row": 19,
+          "col": 5,
+          "text": "- disponibilidade de carbono;"
+        },
+        {
+          "cell": "E20",
+          "row": 20,
+          "col": 5,
+          "text": "- OD residual;"
+        },
+        {
+          "cell": "E21",
+          "row": 21,
+          "col": 5,
+          "text": "- mistura;"
+        },
+        {
+          "cell": "E22",
+          "row": 22,
+          "col": 5,
+          "text": "- recirculação de nitrato."
+        }
+      ]
+    },
+    {
+      "sheet_name": "RESUMO",
+      "state": "visible",
+      "max_row": 11,
+      "max_column": 18,
+      "tables": [],
+      "merged_ranges": [
+        "A1:M1"
+      ],
+      "validations": [],
+      "input_cells": [
+        {
+          "cell": "B4",
+          "row": 4,
+          "col": 2,
+          "value": 8956.224,
+          "data_type": "float",
+          "label": "CEN 01",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "C4",
+          "row": 4,
+          "col": 3,
+          "value": 0,
+          "data_type": "int",
+          "label": "CEN 01",
+          "number_format": "General"
+        },
+        {
+          "cell": "D4",
+          "row": 4,
+          "col": 4,
+          "value": 5.5322016801110205,
+          "data_type": "float",
+          "label": "SALR_DBO_T (g/m².dia)",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "E4",
+          "row": 4,
+          "col": 5,
+          "value": 1.1854717885952186,
+          "data_type": "float",
+          "label": "SALR_ANOX_T (g/m².dia)",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F4",
+          "row": 4,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": "FATOR INIB OD ANÓX",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "G4",
+          "row": 4,
+          "col": 7,
+          "value": 0.3998053342899074,
+          "data_type": "float",
+          "label": "SALR_AER_T (g/m².dia)",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "H4",
+          "row": 4,
+          "col": 8,
+          "value": 0,
+          "data_type": "int",
+          "label": "Mídia Anox 1 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "I4",
+          "row": 4,
+          "col": 9,
+          "value": 0,
+          "data_type": "int",
+          "label": "Mídia Anox 2 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "J4",
+          "row": 4,
+          "col": 10,
+          "value": 546.9112257349292,
+          "data_type": "float",
+          "label": "Mídia Aero 1 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "K4",
+          "row": 4,
+          "col": 11,
+          "value": 0,
+          "data_type": "int",
+          "label": "Mídia Aero 2 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "L4",
+          "row": 4,
+          "col": 12,
+          "value": 546.9112257349292,
+          "data_type": "float",
+          "label": "Total Mídia (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "M4",
+          "row": 4,
+          "col": 13,
+          "value": 0,
+          "data_type": "int",
+          "label": "Tanque Anox 1 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "N4",
+          "row": 4,
+          "col": 14,
+          "value": 0,
+          "data_type": "int",
+          "label": "Tanque Anox 2 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "O4",
+          "row": 4,
+          "col": 15,
+          "value": 911.5187095582154,
+          "data_type": "float",
+          "label": "Tanque Aero 1 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "P4",
+          "row": 4,
+          "col": 16,
+          "value": 0,
+          "data_type": "int",
+          "label": "Tanque Aero 2 (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "Q4",
+          "row": 4,
+          "col": 17,
+          "value": 911.5187095582154,
+          "data_type": "float",
+          "label": "Total Tanques (m³)",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "R4",
+          "row": 4,
+          "col": 18,
+          "value": 14,
+          "data_type": "int",
+          "label": "Temperatura (ºC)",
+          "number_format": "General"
+        },
+        {
+          "cell": "B5",
+          "row": 5,
+          "col": 2,
+          "value": 8956.224,
+          "data_type": "float",
+          "label": "CEN 02",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "C5",
+          "row": 5,
+          "col": 3,
+          "value": 0,
+          "data_type": "int",
+          "label": "CEN 02",
+          "number_format": "General"
+        },
+        {
+          "cell": "D5",
+          "row": 5,
+          "col": 4,
+          "value": 5.753489747315461,
+          "data_type": "float",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "E5",
+          "row": 5,
+          "col": 5,
+          "value": 1.2328906601390275,
+          "data_type": "float",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F5",
+          "row": 5,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "G5",
+          "row": 5,
+          "col": 7,
+          "value": 0.427791707690201,
+          "data_type": "float",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "H5",
+          "row": 5,
+          "col": 8,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "I5",
+          "row": 5,
+          "col": 9,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "J5",
+          "row": 5,
+          "col": 10,
+          "value": 525.8761785912781,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "K5",
+          "row": 5,
+          "col": 11,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "L5",
+          "row": 5,
+          "col": 12,
+          "value": 525.8761785912781,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "M5",
+          "row": 5,
+          "col": 13,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "N5",
+          "row": 5,
+          "col": 14,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "O5",
+          "row": 5,
+          "col": 15,
+          "value": 876.4602976521302,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "P5",
+          "row": 5,
+          "col": 16,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "Q5",
+          "row": 5,
+          "col": 17,
+          "value": 876.4602976521302,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "R5",
+          "row": 5,
+          "col": 18,
+          "value": 15,
+          "data_type": "int",
+          "label": null,
+          "number_format": "General"
+        },
+        {
+          "cell": "B6",
+          "row": 6,
+          "col": 2,
+          "value": 8956.224,
+          "data_type": "float",
+          "label": "CEN 03",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "C6",
+          "row": 6,
+          "col": 3,
+          "value": 0,
+          "data_type": "int",
+          "label": "CEN 03",
+          "number_format": "General"
+        },
+        {
+          "cell": "D6",
+          "row": 6,
+          "col": 4,
+          "value": 7,
+          "data_type": "int",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "E6",
+          "row": 6,
+          "col": 5,
+          "value": 1.5,
+          "data_type": "float",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F6",
+          "row": 6,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "G6",
+          "row": 6,
+          "col": 7,
+          "value": 0.6,
+          "data_type": "float",
+          "label": null,
+          "number_format": "0.00"
+        },
+        {
+          "cell": "H6",
+          "row": 6,
+          "col": 8,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "I6",
+          "row": 6,
+          "col": 9,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "J6",
+          "row": 6,
+          "col": 10,
+          "value": 432.23188598319325,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "K6",
+          "row": 6,
+          "col": 11,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "L6",
+          "row": 6,
+          "col": 12,
+          "value": 432.23188598319325,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "M6",
+          "row": 6,
+          "col": 13,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "N6",
+          "row": 6,
+          "col": 14,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "O6",
+          "row": 6,
+          "col": 15,
+          "value": 720.3864766386555,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "P6",
+          "row": 6,
+          "col": 16,
+          "value": 0,
+          "data_type": "int",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "Q6",
+          "row": 6,
+          "col": 17,
+          "value": 720.3864766386555,
+          "data_type": "float",
+          "label": null,
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "R6",
+          "row": 6,
+          "col": 18,
+          "value": 20,
+          "data_type": "int",
+          "label": null,
+          "number_format": "General"
+        }
+      ],
+      "formula_cells": [],
+      "header_candidates": [
+        {
+          "cell": "A1",
+          "row": 1,
+          "col": 1,
+          "text": "RESUMO DADOS POR CENÁRIO"
+        },
+        {
+          "cell": "A3",
+          "row": 3,
+          "col": 1,
+          "text": "Cenário"
+        },
+        {
+          "cell": "B3",
+          "row": 3,
+          "col": 2,
+          "text": "Vazão Q (m³/dia)"
+        },
+        {
+          "cell": "C3",
+          "row": 3,
+          "col": 3,
+          "text": "OD Anóx (mg/L)"
+        },
+        {
+          "cell": "D3",
+          "row": 3,
+          "col": 4,
+          "text": "SALR_DBO_T (g/m².dia)"
+        },
+        {
+          "cell": "E3",
+          "row": 3,
+          "col": 5,
+          "text": "SALR_ANOX_T (g/m².dia)"
+        },
+        {
+          "cell": "F3",
+          "row": 3,
+          "col": 6,
+          "text": "FATOR INIB OD ANÓX"
+        },
+        {
+          "cell": "G3",
+          "row": 3,
+          "col": 7,
+          "text": "SALR_AER_T (g/m².dia)"
+        },
+        {
+          "cell": "H3",
+          "row": 3,
+          "col": 8,
+          "text": "Mídia Anox 1 (m³)"
+        },
+        {
+          "cell": "I3",
+          "row": 3,
+          "col": 9,
+          "text": "Mídia Anox 2 (m³)"
+        },
+        {
+          "cell": "J3",
+          "row": 3,
+          "col": 10,
+          "text": "Mídia Aero 1 (m³)"
+        },
+        {
+          "cell": "K3",
+          "row": 3,
+          "col": 11,
+          "text": "Mídia Aero 2 (m³)"
+        },
+        {
+          "cell": "L3",
+          "row": 3,
+          "col": 12,
+          "text": "Total Mídia (m³)"
+        },
+        {
+          "cell": "M3",
+          "row": 3,
+          "col": 13,
+          "text": "Tanque Anox 1 (m³)"
+        },
+        {
+          "cell": "N3",
+          "row": 3,
+          "col": 14,
+          "text": "Tanque Anox 2 (m³)"
+        },
+        {
+          "cell": "O3",
+          "row": 3,
+          "col": 15,
+          "text": "Tanque Aero 1 (m³)"
+        },
+        {
+          "cell": "P3",
+          "row": 3,
+          "col": 16,
+          "text": "Tanque Aero 2 (m³)"
+        },
+        {
+          "cell": "Q3",
+          "row": 3,
+          "col": 17,
+          "text": "Total Tanques (m³)"
+        },
+        {
+          "cell": "R3",
+          "row": 3,
+          "col": 18,
+          "text": "Temperatura (ºC)"
+        },
+        {
+          "cell": "A4",
+          "row": 4,
+          "col": 1,
+          "text": "CEN 01"
+        },
+        {
+          "cell": "A5",
+          "row": 5,
+          "col": 1,
+          "text": "CEN 02"
+        },
+        {
+          "cell": "A6",
+          "row": 6,
+          "col": 1,
+          "text": "CEN 03"
+        },
+        {
+          "cell": "A8",
+          "row": 8,
+          "col": 1,
+          "text": "NOTAS:"
+        },
+        {
+          "cell": "A9",
+          "row": 9,
+          "col": 1,
+          "text": "• Esta macro identifica automaticamente todas as abas 'CEN XX' existentes."
+        },
+        {
+          "cell": "A10",
+          "row": 10,
+          "col": 1,
+          "text": "• Execute novamente a macro após criar novos cenários para atualizar o resumo."
+        },
+        {
+          "cell": "A11",
+          "row": 11,
+          "col": 1,
+          "text": "• Última atualização: 21/07/2026 23:25:39"
+        }
+      ]
+    },
+    {
+      "sheet_name": "CEN 01",
+      "state": "visible",
+      "max_row": 54,
+      "max_column": 10,
+      "tables": [],
+      "merged_ranges": [],
+      "validations": [
+        {
+          "type": "list",
+          "formula1": "\"1,2\"",
+          "formula2": null,
+          "ranges": "B32"
+        },
+        {
+          "type": "list",
+          "formula1": "\"SIM,NÃO\"",
+          "formula2": null,
+          "ranges": "B31"
+        }
+      ],
+      "input_cells": [
+        {
+          "cell": "F2",
+          "row": 2,
+          "col": 6,
+          "value": 5.5322016801110205,
+          "data_type": "float",
+          "label": "SALR_DBO_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B3",
+          "row": 3,
+          "col": 2,
+          "value": 14,
+          "data_type": "int",
+          "label": "Temperatura de projeto",
+          "number_format": "General"
+        },
+        {
+          "cell": "F3",
+          "row": 3,
+          "col": 6,
+          "value": 1.1854717885952186,
+          "data_type": "float",
+          "label": "SALR_Anox_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B4",
+          "row": 4,
+          "col": 2,
+          "value": 0,
+          "data_type": "int",
+          "label": "OD_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F4",
+          "row": 4,
+          "col": 6,
+          "value": 0.3998053342899074,
+          "data_type": "float",
+          "label": "SALR_Aero_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B5",
+          "row": 5,
+          "col": 2,
+          "value": 0.2,
+          "data_type": "float",
+          "label": "Ko",
+          "number_format": "General"
+        },
+        {
+          "cell": "F5",
+          "row": 5,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": "Fator_Inib_OD",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F6",
+          "row": 6,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "R",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F7",
+          "row": 7,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Q_Rec",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B8",
+          "row": 8,
+          "col": 2,
+          "value": 287.15,
+          "data_type": "float",
+          "label": "DBO entrada",
+          "number_format": "General"
+        },
+        {
+          "cell": "F8",
+          "row": 8,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_in",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B9",
+          "row": 9,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "DBO saída",
+          "number_format": "General"
+        },
+        {
+          "cell": "F9",
+          "row": 9,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_final calculado",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B10",
+          "row": 10,
+          "col": 2,
+          "value": 7,
+          "data_type": "int",
+          "label": "SALR_DBO_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "F10",
+          "row": 10,
+          "col": 6,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B11",
+          "row": 11,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_DBO",
+          "number_format": "General"
+        },
+        {
+          "cell": "F11",
+          "row": 11,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Fator Monod Anox 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F12",
+          "row": 12,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F13",
+          "row": 13,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 2",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B14",
+          "row": 14,
+          "col": 2,
+          "value": 10,
+          "data_type": "int",
+          "label": "N_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B15",
+          "row": 15,
+          "col": 2,
+          "value": 1.5,
+          "data_type": "float",
+          "label": "SALR_Anox_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B16",
+          "row": 16,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F16",
+          "row": 16,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B17",
+          "row": 17,
+          "col": 2,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F17",
+          "row": 17,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F18",
+          "row": 18,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F19",
+          "row": 19,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B20",
+          "row": 20,
+          "col": 2,
+          "value": 50.6,
+          "data_type": "float",
+          "label": "Am_in",
+          "number_format": "General"
+        },
+        {
+          "cell": "F20",
+          "row": 20,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox  2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F21",
+          "row": 21,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B22",
+          "row": 22,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "Am_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B23",
+          "row": 23,
+          "col": 2,
+          "value": 0.6,
+          "data_type": "float",
+          "label": "SALR_Aero_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B24",
+          "row": 24,
+          "col": 2,
+          "value": 1.07,
+          "data_type": "float",
+          "label": "Teta_Aero",
+          "number_format": "General"
+        },
+        {
+          "cell": "F24",
+          "row": 24,
+          "col": 6,
+          "value": 464874.5418746898,
+          "data_type": "float",
+          "label": "Área_Tanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F25",
+          "row": 25,
+          "col": 6,
+          "value": 546.9112257349292,
+          "data_type": "float",
+          "label": "VolMídia_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F26",
+          "row": 26,
+          "col": 6,
+          "value": 911.5187095582154,
+          "data_type": "float",
+          "label": "VolTanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B27",
+          "row": 27,
+          "col": 2,
+          "value": 850,
+          "data_type": "int",
+          "label": "AP_m",
+          "number_format": "General"
+        },
+        {
+          "cell": "F27",
+          "row": 27,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Área_Tanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B28",
+          "row": 28,
+          "col": 2,
+          "value": 60,
+          "data_type": "int",
+          "label": "Fr",
+          "number_format": "General"
+        },
+        {
+          "cell": "F28",
+          "row": 28,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F29",
+          "row": 29,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B32",
+          "row": 32,
+          "col": 2,
+          "value": 1,
+          "data_type": "int",
+          "label": "Estágios da Desnitrificação:",
+          "number_format": "General"
+        },
+        {
+          "cell": "F32",
+          "row": 32,
+          "col": 6,
+          "value": 464874.5418746898,
+          "data_type": "float",
+          "label": "Area_Global",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F33",
+          "row": 33,
+          "col": 6,
+          "value": 546.9112257349292,
+          "data_type": "float",
+          "label": "VolTotal_Mídia",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F34",
+          "row": 34,
+          "col": 6,
+          "value": 911.5187095582154,
+          "data_type": "float",
+          "label": "VolTotal_Tanques",
+          "number_format": "#,##0"
+        }
+      ],
+      "formula_cells": [
+        {
+          "cell": "B2",
+          "row": 2,
+          "col": 2,
+          "formula": "=103.66*86.4",
+          "cached_value": 8956.224,
+          "label": "Q",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "I8",
+          "row": 8,
+          "col": 9,
+          "formula": "=+B8*5%",
+          "cached_value": 14.3575,
+          "label": "mg/L",
+          "number_format": "General"
+        },
+        {
+          "cell": "B21",
+          "row": 21,
+          "col": 2,
+          "formula": "=+B20*0.4",
+          "cached_value": 20.240000000000002,
+          "label": "Am_e1",
+          "number_format": "General"
+        }
+      ],
+      "header_candidates": [
+        {
+          "cell": "A1",
+          "row": 1,
+          "col": 1,
+          "text": "Dados de Entrada"
+        },
+        {
+          "cell": "E1",
+          "row": 1,
+          "col": 5,
+          "text": "Resultados"
+        },
+        {
+          "cell": "A2",
+          "row": 2,
+          "col": 1,
+          "text": "Q"
+        },
+        {
+          "cell": "C2",
+          "row": 2,
+          "col": 3,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "D2",
+          "row": 2,
+          "col": 4,
+          "text": "Vazão afluente"
+        },
+        {
+          "cell": "E2",
+          "row": 2,
+          "col": 5,
+          "text": "SALR_DBO_T"
+        },
+        {
+          "cell": "G2",
+          "row": 2,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A3",
+          "row": 3,
+          "col": 1,
+          "text": "Temperatura de projeto"
+        },
+        {
+          "cell": "C3",
+          "row": 3,
+          "col": 3,
+          "text": "ºC"
+        },
+        {
+          "cell": "D3",
+          "row": 3,
+          "col": 4,
+          "text": "Temperatura Local"
+        },
+        {
+          "cell": "E3",
+          "row": 3,
+          "col": 5,
+          "text": "SALR_Anox_T"
+        },
+        {
+          "cell": "G3",
+          "row": 3,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A4",
+          "row": 4,
+          "col": 1,
+          "text": "OD_Anox"
+        },
+        {
+          "cell": "C4",
+          "row": 4,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D4",
+          "row": 4,
+          "col": 4,
+          "text": "OD na câmara anóxica"
+        },
+        {
+          "cell": "E4",
+          "row": 4,
+          "col": 5,
+          "text": "SALR_Aero_T"
+        },
+        {
+          "cell": "G4",
+          "row": 4,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A5",
+          "row": 5,
+          "col": 1,
+          "text": "Ko"
+        },
+        {
+          "cell": "C5",
+          "row": 5,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D5",
+          "row": 5,
+          "col": 4,
+          "text": "Constante de Inibição pelo OD"
+        },
+        {
+          "cell": "E5",
+          "row": 5,
+          "col": 5,
+          "text": "Fator_Inib_OD"
+        },
+        {
+          "cell": "E6",
+          "row": 6,
+          "col": 5,
+          "text": "R"
+        },
+        {
+          "cell": "A7",
+          "row": 7,
+          "col": 1,
+          "text": "Dados de Matéria Orgânica"
+        },
+        {
+          "cell": "E7",
+          "row": 7,
+          "col": 5,
+          "text": "Q_Rec"
+        },
+        {
+          "cell": "G7",
+          "row": 7,
+          "col": 7,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "A8",
+          "row": 8,
+          "col": 1,
+          "text": "DBO entrada"
+        },
+        {
+          "cell": "C8",
+          "row": 8,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D8",
+          "row": 8,
+          "col": 4,
+          "text": "DBO afluente"
+        },
+        {
+          "cell": "E8",
+          "row": 8,
+          "col": 5,
+          "text": "N_in"
+        },
+        {
+          "cell": "G8",
+          "row": 8,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A9",
+          "row": 9,
+          "col": 1,
+          "text": "DBO saída"
+        },
+        {
+          "cell": "C9",
+          "row": 9,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D9",
+          "row": 9,
+          "col": 4,
+          "text": "DBO requerida no efluente"
+        },
+        {
+          "cell": "E9",
+          "row": 9,
+          "col": 5,
+          "text": "N_final calculado"
+        },
+        {
+          "cell": "G9",
+          "row": 9,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A10",
+          "row": 10,
+          "col": 1,
+          "text": "SALR_DBO_20"
+        },
+        {
+          "cell": "C10",
+          "row": 10,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D10",
+          "row": 10,
+          "col": 4,
+          "text": "SALR Máx DBO 20ºC"
+        },
+        {
+          "cell": "E10",
+          "row": 10,
+          "col": 5,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "A11",
+          "row": 11,
+          "col": 1,
+          "text": "Teta_DBO"
+        },
+        {
+          "cell": "D11",
+          "row": 11,
+          "col": 4,
+          "text": "Coeficiente de Temperatura DBO"
+        },
+        {
+          "cell": "E11",
+          "row": 11,
+          "col": 5,
+          "text": "Fator Monod Anox 1"
+        },
+        {
+          "cell": "E12",
+          "row": 12,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 1"
+        },
+        {
+          "cell": "A13",
+          "row": 13,
+          "col": 1,
+          "text": "Dados Anóxicos (reator 1 e 2)"
+        },
+        {
+          "cell": "E13",
+          "row": 13,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 2"
+        },
+        {
+          "cell": "A14",
+          "row": 14,
+          "col": 1,
+          "text": "N_final"
+        },
+        {
+          "cell": "C14",
+          "row": 14,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D14",
+          "row": 14,
+          "col": 4,
+          "text": "NO3 no efluente final"
+        },
+        {
+          "cell": "A15",
+          "row": 15,
+          "col": 1,
+          "text": "SALR_Anox_20"
+        },
+        {
+          "cell": "C15",
+          "row": 15,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D15",
+          "row": 15,
+          "col": 4,
+          "text": "SALR Max Anóxico 20ºC"
+        },
+        {
+          "cell": "E15",
+          "row": 15,
+          "col": 5,
+          "text": "Resultados Anóxico (2 Estágios)"
+        },
+        {
+          "cell": "A16",
+          "row": 16,
+          "col": 1,
+          "text": "Teta_Anox"
+        },
+        {
+          "cell": "D16",
+          "row": 16,
+          "col": 4,
+          "text": "Coeficiente de Temperatura Anóxico"
+        },
+        {
+          "cell": "E16",
+          "row": 16,
+          "col": 5,
+          "text": "Area_Anox 1"
+        },
+        {
+          "cell": "G16",
+          "row": 16,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A17",
+          "row": 17,
+          "col": 1,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "C17",
+          "row": 17,
+          "col": 3,
+          "text": "mgN/L"
+        },
+        {
+          "cell": "E17",
+          "row": 17,
+          "col": 5,
+          "text": "VolMídia_Anox 1"
+        },
+        {
+          "cell": "G17",
+          "row": 17,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E18",
+          "row": 18,
+          "col": 5,
+          "text": "VolTanque_Anox 1"
+        },
+        {
+          "cell": "G18",
+          "row": 18,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A19",
+          "row": 19,
+          "col": 1,
+          "text": "Dados Aeróbios (Amônia reatores 3 e 4)"
+        },
+        {
+          "cell": "D19",
+          "row": 19,
+          "col": 4,
+          "text": "Amônia na entrada do bloco aeróbio"
+        },
+        {
+          "cell": "E19",
+          "row": 19,
+          "col": 5,
+          "text": "Area_Anox 2"
+        },
+        {
+          "cell": "G19",
+          "row": 19,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A20",
+          "row": 20,
+          "col": 1,
+          "text": "Am_in"
+        },
+        {
+          "cell": "C20",
+          "row": 20,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D20",
+          "row": 20,
+          "col": 4,
+          "text": "Amônia na saída do Tanque 1"
+        },
+        {
+          "cell": "E20",
+          "row": 20,
+          "col": 5,
+          "text": "VolMídia_Anox  2"
+        },
+        {
+          "cell": "G20",
+          "row": 20,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A21",
+          "row": 21,
+          "col": 1,
+          "text": "Am_e1"
+        },
+        {
+          "cell": "C21",
+          "row": 21,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D21",
+          "row": 21,
+          "col": 4,
+          "text": "Amônia no efluente final"
+        },
+        {
+          "cell": "E21",
+          "row": 21,
+          "col": 5,
+          "text": "VolTanque_Anox 2"
+        },
+        {
+          "cell": "G21",
+          "row": 21,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A22",
+          "row": 22,
+          "col": 1,
+          "text": "Am_final"
+        },
+        {
+          "cell": "C22",
+          "row": 22,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D22",
+          "row": 22,
+          "col": 4,
+          "text": "SALR Max Aeróbia a 20ºC"
+        },
+        {
+          "cell": "A23",
+          "row": 23,
+          "col": 1,
+          "text": "SALR_Aero_20"
+        },
+        {
+          "cell": "C23",
+          "row": 23,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "E23",
+          "row": 23,
+          "col": 5,
+          "text": "Resultados Aeróbios (2 Estágios)"
+        },
+        {
+          "cell": "A24",
+          "row": 24,
+          "col": 1,
+          "text": "Teta_Aero"
+        },
+        {
+          "cell": "E24",
+          "row": 24,
+          "col": 5,
+          "text": "Área_Tanque_Aero 1"
+        },
+        {
+          "cell": "G24",
+          "row": 24,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E25",
+          "row": 25,
+          "col": 5,
+          "text": "VolMídia_Aero 1"
+        },
+        {
+          "cell": "G25",
+          "row": 25,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A26",
+          "row": 26,
+          "col": 1,
+          "text": "Dados Físicos da Mídia Escolhida"
+        },
+        {
+          "cell": "D26",
+          "row": 26,
+          "col": 4,
+          "text": "Área específica protegida da mídia"
+        },
+        {
+          "cell": "E26",
+          "row": 26,
+          "col": 5,
+          "text": "VolTanque_Aero 1"
+        },
+        {
+          "cell": "G26",
+          "row": 26,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A27",
+          "row": 27,
+          "col": 1,
+          "text": "AP_m"
+        },
+        {
+          "cell": "C27",
+          "row": 27,
+          "col": 3,
+          "text": "m²/m³"
+        },
+        {
+          "cell": "D27",
+          "row": 27,
+          "col": 4,
+          "text": "Taxa de enchimento (ex: 50 para 50%)"
+        },
+        {
+          "cell": "E27",
+          "row": 27,
+          "col": 5,
+          "text": "Área_Tanque_Aero 2"
+        },
+        {
+          "cell": "G27",
+          "row": 27,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A28",
+          "row": 28,
+          "col": 1,
+          "text": "Fr"
+        },
+        {
+          "cell": "C28",
+          "row": 28,
+          "col": 3,
+          "text": "%"
+        },
+        {
+          "cell": "E28",
+          "row": 28,
+          "col": 5,
+          "text": "VolMídia_Aero 2"
+        },
+        {
+          "cell": "G28",
+          "row": 28,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E29",
+          "row": 29,
+          "col": 5,
+          "text": "VolTanque_Aero 2"
+        },
+        {
+          "cell": "G29",
+          "row": 29,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A30",
+          "row": 30,
+          "col": 1,
+          "text": "Objetivo do processo"
+        },
+        {
+          "cell": "A31",
+          "row": 31,
+          "col": 1,
+          "text": "Remoção apenas de DBO?"
+        },
+        {
+          "cell": "B31",
+          "row": 31,
+          "col": 2,
+          "text": "SIM"
+        },
+        {
+          "cell": "E31",
+          "row": 31,
+          "col": 5,
+          "text": "Resultados Área Total"
+        },
+        {
+          "cell": "A32",
+          "row": 32,
+          "col": 1,
+          "text": "Estágios da Desnitrificação:"
+        },
+        {
+          "cell": "E32",
+          "row": 32,
+          "col": 5,
+          "text": "Area_Global"
+        },
+        {
+          "cell": "G32",
+          "row": 32,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E33",
+          "row": 33,
+          "col": 5,
+          "text": "VolTotal_Mídia"
+        },
+        {
+          "cell": "G33",
+          "row": 33,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E34",
+          "row": 34,
+          "col": 5,
+          "text": "VolTotal_Tanques"
+        },
+        {
+          "cell": "G34",
+          "row": 34,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "D36",
+          "row": 36,
+          "col": 4,
+          "text": "Verificação do SALR adotado"
+        },
+        {
+          "cell": "D37",
+          "row": 37,
+          "col": 4,
+          "text": "OK - SALR DBO real = 5,53 <= SALR DBO projeto = 5,53 gDBO/m².d"
+        },
+        {
+          "cell": "D38",
+          "row": 38,
+          "col": 4,
+          "text": "N/A - Sem carga ou área anóxica aplicável"
+        },
+        {
+          "cell": "D39",
+          "row": 39,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 1"
+        },
+        {
+          "cell": "D40",
+          "row": 40,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 2"
+        },
+        {
+          "cell": "A46",
+          "row": 46,
+          "col": 1,
+          "text": "SALR - Surface Area Loading Rate (Taxa de Carga aplicada pela área superficial)"
+        },
+        {
+          "cell": "A47",
+          "row": 47,
+          "col": 1,
+          "text": "OBS"
+        },
+        {
+          "cell": "A48",
+          "row": 48,
+          "col": 1,
+          "text": "Se somente DBO - Escolher SIM no objetivo do processo"
+        },
+        {
+          "cell": "A52",
+          "row": 52,
+          "col": 1,
+          "text": "Recirculação de nitrato limitada a 400%"
+        },
+        {
+          "cell": "A54",
+          "row": 54,
+          "col": 1,
+          "text": "para temperaturas maiores os valores adotados são os de 20ºC informados"
+        }
+      ]
+    },
+    {
+      "sheet_name": "CEN 02",
+      "state": "visible",
+      "max_row": 54,
+      "max_column": 10,
+      "tables": [],
+      "merged_ranges": [],
+      "validations": [
+        {
+          "type": "list",
+          "formula1": "\"SIM,NÃO\"",
+          "formula2": null,
+          "ranges": "B31"
+        },
+        {
+          "type": "list",
+          "formula1": "\"1,2\"",
+          "formula2": null,
+          "ranges": "B32"
+        }
+      ],
+      "input_cells": [
+        {
+          "cell": "F2",
+          "row": 2,
+          "col": 6,
+          "value": 5.753489747315461,
+          "data_type": "float",
+          "label": "SALR_DBO_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B3",
+          "row": 3,
+          "col": 2,
+          "value": 15,
+          "data_type": "int",
+          "label": "Temperatura de projeto",
+          "number_format": "General"
+        },
+        {
+          "cell": "F3",
+          "row": 3,
+          "col": 6,
+          "value": 1.2328906601390275,
+          "data_type": "float",
+          "label": "SALR_Anox_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B4",
+          "row": 4,
+          "col": 2,
+          "value": 0,
+          "data_type": "int",
+          "label": "OD_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F4",
+          "row": 4,
+          "col": 6,
+          "value": 0.427791707690201,
+          "data_type": "float",
+          "label": "SALR_Aero_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B5",
+          "row": 5,
+          "col": 2,
+          "value": 0.2,
+          "data_type": "float",
+          "label": "Ko",
+          "number_format": "General"
+        },
+        {
+          "cell": "F5",
+          "row": 5,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": "Fator_Inib_OD",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F6",
+          "row": 6,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "R",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F7",
+          "row": 7,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Q_Rec",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B8",
+          "row": 8,
+          "col": 2,
+          "value": 287.15,
+          "data_type": "float",
+          "label": "DBO entrada",
+          "number_format": "General"
+        },
+        {
+          "cell": "F8",
+          "row": 8,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_in",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B9",
+          "row": 9,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "DBO saída",
+          "number_format": "General"
+        },
+        {
+          "cell": "F9",
+          "row": 9,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_final calculado",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B10",
+          "row": 10,
+          "col": 2,
+          "value": 7,
+          "data_type": "int",
+          "label": "SALR_DBO_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "F10",
+          "row": 10,
+          "col": 6,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B11",
+          "row": 11,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_DBO",
+          "number_format": "General"
+        },
+        {
+          "cell": "F11",
+          "row": 11,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Fator Monod Anox 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F12",
+          "row": 12,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F13",
+          "row": 13,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 2",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B14",
+          "row": 14,
+          "col": 2,
+          "value": 10,
+          "data_type": "int",
+          "label": "N_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B15",
+          "row": 15,
+          "col": 2,
+          "value": 1.5,
+          "data_type": "float",
+          "label": "SALR_Anox_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B16",
+          "row": 16,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F16",
+          "row": 16,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B17",
+          "row": 17,
+          "col": 2,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F17",
+          "row": 17,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F18",
+          "row": 18,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F19",
+          "row": 19,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B20",
+          "row": 20,
+          "col": 2,
+          "value": 50.6,
+          "data_type": "float",
+          "label": "Am_in",
+          "number_format": "General"
+        },
+        {
+          "cell": "F20",
+          "row": 20,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox  2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F21",
+          "row": 21,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B22",
+          "row": 22,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "Am_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B23",
+          "row": 23,
+          "col": 2,
+          "value": 0.6,
+          "data_type": "float",
+          "label": "SALR_Aero_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B24",
+          "row": 24,
+          "col": 2,
+          "value": 1.07,
+          "data_type": "float",
+          "label": "Teta_Aero",
+          "number_format": "General"
+        },
+        {
+          "cell": "F24",
+          "row": 24,
+          "col": 6,
+          "value": 446994.75180258637,
+          "data_type": "float",
+          "label": "Área_Tanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F25",
+          "row": 25,
+          "col": 6,
+          "value": 525.8761785912781,
+          "data_type": "float",
+          "label": "VolMídia_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F26",
+          "row": 26,
+          "col": 6,
+          "value": 876.4602976521302,
+          "data_type": "float",
+          "label": "VolTanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B27",
+          "row": 27,
+          "col": 2,
+          "value": 850,
+          "data_type": "int",
+          "label": "AP_m",
+          "number_format": "General"
+        },
+        {
+          "cell": "F27",
+          "row": 27,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Área_Tanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B28",
+          "row": 28,
+          "col": 2,
+          "value": 60,
+          "data_type": "int",
+          "label": "Fr",
+          "number_format": "General"
+        },
+        {
+          "cell": "F28",
+          "row": 28,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F29",
+          "row": 29,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B32",
+          "row": 32,
+          "col": 2,
+          "value": 1,
+          "data_type": "int",
+          "label": "Estágios da Desnitrificação:",
+          "number_format": "General"
+        },
+        {
+          "cell": "F32",
+          "row": 32,
+          "col": 6,
+          "value": 446994.75180258637,
+          "data_type": "float",
+          "label": "Area_Global",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F33",
+          "row": 33,
+          "col": 6,
+          "value": 525.8761785912781,
+          "data_type": "float",
+          "label": "VolTotal_Mídia",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F34",
+          "row": 34,
+          "col": 6,
+          "value": 876.4602976521302,
+          "data_type": "float",
+          "label": "VolTotal_Tanques",
+          "number_format": "#,##0"
+        }
+      ],
+      "formula_cells": [
+        {
+          "cell": "B2",
+          "row": 2,
+          "col": 2,
+          "formula": "=103.66*86.4",
+          "cached_value": 8956.224,
+          "label": "Q",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B21",
+          "row": 21,
+          "col": 2,
+          "formula": "=+B20*0.4",
+          "cached_value": 20.240000000000002,
+          "label": "Am_e1",
+          "number_format": "General"
+        }
+      ],
+      "header_candidates": [
+        {
+          "cell": "A1",
+          "row": 1,
+          "col": 1,
+          "text": "Dados de Entrada"
+        },
+        {
+          "cell": "E1",
+          "row": 1,
+          "col": 5,
+          "text": "Resultados"
+        },
+        {
+          "cell": "A2",
+          "row": 2,
+          "col": 1,
+          "text": "Q"
+        },
+        {
+          "cell": "C2",
+          "row": 2,
+          "col": 3,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "D2",
+          "row": 2,
+          "col": 4,
+          "text": "Vazão afluente"
+        },
+        {
+          "cell": "E2",
+          "row": 2,
+          "col": 5,
+          "text": "SALR_DBO_T"
+        },
+        {
+          "cell": "G2",
+          "row": 2,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A3",
+          "row": 3,
+          "col": 1,
+          "text": "Temperatura de projeto"
+        },
+        {
+          "cell": "C3",
+          "row": 3,
+          "col": 3,
+          "text": "ºC"
+        },
+        {
+          "cell": "D3",
+          "row": 3,
+          "col": 4,
+          "text": "Temperatura Local"
+        },
+        {
+          "cell": "E3",
+          "row": 3,
+          "col": 5,
+          "text": "SALR_Anox_T"
+        },
+        {
+          "cell": "G3",
+          "row": 3,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A4",
+          "row": 4,
+          "col": 1,
+          "text": "OD_Anox"
+        },
+        {
+          "cell": "C4",
+          "row": 4,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D4",
+          "row": 4,
+          "col": 4,
+          "text": "OD na câmara anóxica"
+        },
+        {
+          "cell": "E4",
+          "row": 4,
+          "col": 5,
+          "text": "SALR_Aero_T"
+        },
+        {
+          "cell": "G4",
+          "row": 4,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A5",
+          "row": 5,
+          "col": 1,
+          "text": "Ko"
+        },
+        {
+          "cell": "C5",
+          "row": 5,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D5",
+          "row": 5,
+          "col": 4,
+          "text": "Constante de Inibição pelo OD"
+        },
+        {
+          "cell": "E5",
+          "row": 5,
+          "col": 5,
+          "text": "Fator_Inib_OD"
+        },
+        {
+          "cell": "E6",
+          "row": 6,
+          "col": 5,
+          "text": "R"
+        },
+        {
+          "cell": "A7",
+          "row": 7,
+          "col": 1,
+          "text": "Dados de Matéria Orgânica"
+        },
+        {
+          "cell": "E7",
+          "row": 7,
+          "col": 5,
+          "text": "Q_Rec"
+        },
+        {
+          "cell": "G7",
+          "row": 7,
+          "col": 7,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "A8",
+          "row": 8,
+          "col": 1,
+          "text": "DBO entrada"
+        },
+        {
+          "cell": "C8",
+          "row": 8,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D8",
+          "row": 8,
+          "col": 4,
+          "text": "DBO afluente"
+        },
+        {
+          "cell": "E8",
+          "row": 8,
+          "col": 5,
+          "text": "N_in"
+        },
+        {
+          "cell": "G8",
+          "row": 8,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A9",
+          "row": 9,
+          "col": 1,
+          "text": "DBO saída"
+        },
+        {
+          "cell": "C9",
+          "row": 9,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D9",
+          "row": 9,
+          "col": 4,
+          "text": "DBO requerida no efluente"
+        },
+        {
+          "cell": "E9",
+          "row": 9,
+          "col": 5,
+          "text": "N_final calculado"
+        },
+        {
+          "cell": "G9",
+          "row": 9,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A10",
+          "row": 10,
+          "col": 1,
+          "text": "SALR_DBO_20"
+        },
+        {
+          "cell": "C10",
+          "row": 10,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D10",
+          "row": 10,
+          "col": 4,
+          "text": "SALR Máx DBO 20ºC"
+        },
+        {
+          "cell": "E10",
+          "row": 10,
+          "col": 5,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "A11",
+          "row": 11,
+          "col": 1,
+          "text": "Teta_DBO"
+        },
+        {
+          "cell": "D11",
+          "row": 11,
+          "col": 4,
+          "text": "Coeficiente de Temperatura DBO"
+        },
+        {
+          "cell": "E11",
+          "row": 11,
+          "col": 5,
+          "text": "Fator Monod Anox 1"
+        },
+        {
+          "cell": "E12",
+          "row": 12,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 1"
+        },
+        {
+          "cell": "A13",
+          "row": 13,
+          "col": 1,
+          "text": "Dados Anóxicos (reator 1 e 2)"
+        },
+        {
+          "cell": "E13",
+          "row": 13,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 2"
+        },
+        {
+          "cell": "A14",
+          "row": 14,
+          "col": 1,
+          "text": "N_final"
+        },
+        {
+          "cell": "C14",
+          "row": 14,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D14",
+          "row": 14,
+          "col": 4,
+          "text": "NO3 no efluente final"
+        },
+        {
+          "cell": "A15",
+          "row": 15,
+          "col": 1,
+          "text": "SALR_Anox_20"
+        },
+        {
+          "cell": "C15",
+          "row": 15,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D15",
+          "row": 15,
+          "col": 4,
+          "text": "SALR Max Anóxico 20ºC"
+        },
+        {
+          "cell": "E15",
+          "row": 15,
+          "col": 5,
+          "text": "Resultados Anóxico (2 Estágios)"
+        },
+        {
+          "cell": "A16",
+          "row": 16,
+          "col": 1,
+          "text": "Teta_Anox"
+        },
+        {
+          "cell": "D16",
+          "row": 16,
+          "col": 4,
+          "text": "Coeficiente de Temperatura Anóxico"
+        },
+        {
+          "cell": "E16",
+          "row": 16,
+          "col": 5,
+          "text": "Area_Anox 1"
+        },
+        {
+          "cell": "G16",
+          "row": 16,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A17",
+          "row": 17,
+          "col": 1,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "C17",
+          "row": 17,
+          "col": 3,
+          "text": "mgN/L"
+        },
+        {
+          "cell": "E17",
+          "row": 17,
+          "col": 5,
+          "text": "VolMídia_Anox 1"
+        },
+        {
+          "cell": "G17",
+          "row": 17,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E18",
+          "row": 18,
+          "col": 5,
+          "text": "VolTanque_Anox 1"
+        },
+        {
+          "cell": "G18",
+          "row": 18,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A19",
+          "row": 19,
+          "col": 1,
+          "text": "Dados Aeróbios (Amônia reatores 3 e 4)"
+        },
+        {
+          "cell": "D19",
+          "row": 19,
+          "col": 4,
+          "text": "Amônia na entrada do bloco aeróbio"
+        },
+        {
+          "cell": "E19",
+          "row": 19,
+          "col": 5,
+          "text": "Area_Anox 2"
+        },
+        {
+          "cell": "G19",
+          "row": 19,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A20",
+          "row": 20,
+          "col": 1,
+          "text": "Am_in"
+        },
+        {
+          "cell": "C20",
+          "row": 20,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D20",
+          "row": 20,
+          "col": 4,
+          "text": "Amônia na saída do Tanque 1"
+        },
+        {
+          "cell": "E20",
+          "row": 20,
+          "col": 5,
+          "text": "VolMídia_Anox  2"
+        },
+        {
+          "cell": "G20",
+          "row": 20,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A21",
+          "row": 21,
+          "col": 1,
+          "text": "Am_e1"
+        },
+        {
+          "cell": "C21",
+          "row": 21,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D21",
+          "row": 21,
+          "col": 4,
+          "text": "Amônia no efluente final"
+        },
+        {
+          "cell": "E21",
+          "row": 21,
+          "col": 5,
+          "text": "VolTanque_Anox 2"
+        },
+        {
+          "cell": "G21",
+          "row": 21,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A22",
+          "row": 22,
+          "col": 1,
+          "text": "Am_final"
+        },
+        {
+          "cell": "C22",
+          "row": 22,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D22",
+          "row": 22,
+          "col": 4,
+          "text": "SALR Max Aeróbia a 20ºC"
+        },
+        {
+          "cell": "A23",
+          "row": 23,
+          "col": 1,
+          "text": "SALR_Aero_20"
+        },
+        {
+          "cell": "C23",
+          "row": 23,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "E23",
+          "row": 23,
+          "col": 5,
+          "text": "Resultados Aeróbios (2 Estágios)"
+        },
+        {
+          "cell": "A24",
+          "row": 24,
+          "col": 1,
+          "text": "Teta_Aero"
+        },
+        {
+          "cell": "E24",
+          "row": 24,
+          "col": 5,
+          "text": "Área_Tanque_Aero 1"
+        },
+        {
+          "cell": "G24",
+          "row": 24,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E25",
+          "row": 25,
+          "col": 5,
+          "text": "VolMídia_Aero 1"
+        },
+        {
+          "cell": "G25",
+          "row": 25,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A26",
+          "row": 26,
+          "col": 1,
+          "text": "Dados Físicos da Mídia Escolhida"
+        },
+        {
+          "cell": "D26",
+          "row": 26,
+          "col": 4,
+          "text": "Área específica protegida da mídia"
+        },
+        {
+          "cell": "E26",
+          "row": 26,
+          "col": 5,
+          "text": "VolTanque_Aero 1"
+        },
+        {
+          "cell": "G26",
+          "row": 26,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A27",
+          "row": 27,
+          "col": 1,
+          "text": "AP_m"
+        },
+        {
+          "cell": "C27",
+          "row": 27,
+          "col": 3,
+          "text": "m²/m³"
+        },
+        {
+          "cell": "D27",
+          "row": 27,
+          "col": 4,
+          "text": "Taxa de enchimento (ex: 50 para 50%)"
+        },
+        {
+          "cell": "E27",
+          "row": 27,
+          "col": 5,
+          "text": "Área_Tanque_Aero 2"
+        },
+        {
+          "cell": "G27",
+          "row": 27,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A28",
+          "row": 28,
+          "col": 1,
+          "text": "Fr"
+        },
+        {
+          "cell": "C28",
+          "row": 28,
+          "col": 3,
+          "text": "%"
+        },
+        {
+          "cell": "E28",
+          "row": 28,
+          "col": 5,
+          "text": "VolMídia_Aero 2"
+        },
+        {
+          "cell": "G28",
+          "row": 28,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E29",
+          "row": 29,
+          "col": 5,
+          "text": "VolTanque_Aero 2"
+        },
+        {
+          "cell": "G29",
+          "row": 29,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A30",
+          "row": 30,
+          "col": 1,
+          "text": "Objetivo do processo"
+        },
+        {
+          "cell": "A31",
+          "row": 31,
+          "col": 1,
+          "text": "Remoção apenas de DBO?"
+        },
+        {
+          "cell": "B31",
+          "row": 31,
+          "col": 2,
+          "text": "SIM"
+        },
+        {
+          "cell": "E31",
+          "row": 31,
+          "col": 5,
+          "text": "Resultados Área Total"
+        },
+        {
+          "cell": "A32",
+          "row": 32,
+          "col": 1,
+          "text": "Estágios da Desnitrificação:"
+        },
+        {
+          "cell": "E32",
+          "row": 32,
+          "col": 5,
+          "text": "Area_Global"
+        },
+        {
+          "cell": "G32",
+          "row": 32,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E33",
+          "row": 33,
+          "col": 5,
+          "text": "VolTotal_Mídia"
+        },
+        {
+          "cell": "G33",
+          "row": 33,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E34",
+          "row": 34,
+          "col": 5,
+          "text": "VolTotal_Tanques"
+        },
+        {
+          "cell": "G34",
+          "row": 34,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "D36",
+          "row": 36,
+          "col": 4,
+          "text": "Verificação do SALR adotado"
+        },
+        {
+          "cell": "D37",
+          "row": 37,
+          "col": 4,
+          "text": "OK - SALR DBO real = 5,75 <= SALR DBO projeto = 5,75 gDBO/m².d"
+        },
+        {
+          "cell": "D38",
+          "row": 38,
+          "col": 4,
+          "text": "N/A - Sem carga ou área anóxica aplicável"
+        },
+        {
+          "cell": "D39",
+          "row": 39,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 1"
+        },
+        {
+          "cell": "D40",
+          "row": 40,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 2"
+        },
+        {
+          "cell": "A46",
+          "row": 46,
+          "col": 1,
+          "text": "SALR - Surface Area Loading Rate (Taxa de Carga aplicada pela área superficial)"
+        },
+        {
+          "cell": "A47",
+          "row": 47,
+          "col": 1,
+          "text": "OBS"
+        },
+        {
+          "cell": "A48",
+          "row": 48,
+          "col": 1,
+          "text": "Se somente DBO - Escolher SIM no objetivo do processo"
+        },
+        {
+          "cell": "A52",
+          "row": 52,
+          "col": 1,
+          "text": "Recirculação de nitrato limitada a 400%"
+        },
+        {
+          "cell": "A54",
+          "row": 54,
+          "col": 1,
+          "text": "para temperaturas maiores os valores adotados são os de 20ºC informados"
+        }
+      ]
+    },
+    {
+      "sheet_name": "CEN 03",
+      "state": "visible",
+      "max_row": 54,
+      "max_column": 10,
+      "tables": [],
+      "merged_ranges": [],
+      "validations": [
+        {
+          "type": "list",
+          "formula1": "\"1,2\"",
+          "formula2": null,
+          "ranges": "B32"
+        },
+        {
+          "type": "list",
+          "formula1": "\"SIM,NÃO\"",
+          "formula2": null,
+          "ranges": "B31"
+        }
+      ],
+      "input_cells": [
+        {
+          "cell": "F2",
+          "row": 2,
+          "col": 6,
+          "value": 7,
+          "data_type": "int",
+          "label": "SALR_DBO_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B3",
+          "row": 3,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "Temperatura de projeto",
+          "number_format": "General"
+        },
+        {
+          "cell": "F3",
+          "row": 3,
+          "col": 6,
+          "value": 1.5,
+          "data_type": "float",
+          "label": "SALR_Anox_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B4",
+          "row": 4,
+          "col": 2,
+          "value": 0,
+          "data_type": "int",
+          "label": "OD_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F4",
+          "row": 4,
+          "col": 6,
+          "value": 0.6,
+          "data_type": "float",
+          "label": "SALR_Aero_T",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B5",
+          "row": 5,
+          "col": 2,
+          "value": 0.2,
+          "data_type": "float",
+          "label": "Ko",
+          "number_format": "General"
+        },
+        {
+          "cell": "F5",
+          "row": 5,
+          "col": 6,
+          "value": 1,
+          "data_type": "int",
+          "label": "Fator_Inib_OD",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F6",
+          "row": 6,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "R",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F7",
+          "row": 7,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Q_Rec",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B8",
+          "row": 8,
+          "col": 2,
+          "value": 287.15,
+          "data_type": "float",
+          "label": "DBO entrada",
+          "number_format": "General"
+        },
+        {
+          "cell": "F8",
+          "row": 8,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_in",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B9",
+          "row": 9,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "DBO saída",
+          "number_format": "General"
+        },
+        {
+          "cell": "F9",
+          "row": 9,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "N_final calculado",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B10",
+          "row": 10,
+          "col": 2,
+          "value": 7,
+          "data_type": "int",
+          "label": "SALR_DBO_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "F10",
+          "row": 10,
+          "col": 6,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B11",
+          "row": 11,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_DBO",
+          "number_format": "General"
+        },
+        {
+          "cell": "F11",
+          "row": 11,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Fator Monod Anox 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F12",
+          "row": 12,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 1",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "F13",
+          "row": 13,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "SALR_Anox_Efetivo 2",
+          "number_format": "0.00"
+        },
+        {
+          "cell": "B14",
+          "row": 14,
+          "col": 2,
+          "value": 10,
+          "data_type": "int",
+          "label": "N_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B15",
+          "row": 15,
+          "col": 2,
+          "value": 1.5,
+          "data_type": "float",
+          "label": "SALR_Anox_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B16",
+          "row": 16,
+          "col": 2,
+          "value": 1.04,
+          "data_type": "float",
+          "label": "Teta_Anox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F16",
+          "row": 16,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B17",
+          "row": 17,
+          "col": 2,
+          "value": 0.5,
+          "data_type": "float",
+          "label": "Ks_Nox",
+          "number_format": "General"
+        },
+        {
+          "cell": "F17",
+          "row": 17,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F18",
+          "row": 18,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F19",
+          "row": 19,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Area_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B20",
+          "row": 20,
+          "col": 2,
+          "value": 50.6,
+          "data_type": "float",
+          "label": "Am_in",
+          "number_format": "General"
+        },
+        {
+          "cell": "F20",
+          "row": 20,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Anox  2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F21",
+          "row": 21,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Anox 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B22",
+          "row": 22,
+          "col": 2,
+          "value": 20,
+          "data_type": "int",
+          "label": "Am_final",
+          "number_format": "General"
+        },
+        {
+          "cell": "B23",
+          "row": 23,
+          "col": 2,
+          "value": 0.6,
+          "data_type": "float",
+          "label": "SALR_Aero_20",
+          "number_format": "General"
+        },
+        {
+          "cell": "B24",
+          "row": 24,
+          "col": 2,
+          "value": 1.07,
+          "data_type": "float",
+          "label": "Teta_Aero",
+          "number_format": "General"
+        },
+        {
+          "cell": "F24",
+          "row": 24,
+          "col": 6,
+          "value": 367397.1030857143,
+          "data_type": "float",
+          "label": "Área_Tanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F25",
+          "row": 25,
+          "col": 6,
+          "value": 432.23188598319325,
+          "data_type": "float",
+          "label": "VolMídia_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F26",
+          "row": 26,
+          "col": 6,
+          "value": 720.3864766386555,
+          "data_type": "float",
+          "label": "VolTanque_Aero 1",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B27",
+          "row": 27,
+          "col": 2,
+          "value": 850,
+          "data_type": "int",
+          "label": "AP_m",
+          "number_format": "General"
+        },
+        {
+          "cell": "F27",
+          "row": 27,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "Área_Tanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B28",
+          "row": 28,
+          "col": 2,
+          "value": 60,
+          "data_type": "int",
+          "label": "Fr",
+          "number_format": "General"
+        },
+        {
+          "cell": "F28",
+          "row": 28,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolMídia_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F29",
+          "row": 29,
+          "col": 6,
+          "value": 0,
+          "data_type": "int",
+          "label": "VolTanque_Aero 2",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B32",
+          "row": 32,
+          "col": 2,
+          "value": 1,
+          "data_type": "int",
+          "label": "Estágios da Desnitrificação:",
+          "number_format": "General"
+        },
+        {
+          "cell": "F32",
+          "row": 32,
+          "col": 6,
+          "value": 367397.1030857143,
+          "data_type": "float",
+          "label": "Area_Global",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F33",
+          "row": 33,
+          "col": 6,
+          "value": 432.23188598319325,
+          "data_type": "float",
+          "label": "VolTotal_Mídia",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "F34",
+          "row": 34,
+          "col": 6,
+          "value": 720.3864766386555,
+          "data_type": "float",
+          "label": "VolTotal_Tanques",
+          "number_format": "#,##0"
+        }
+      ],
+      "formula_cells": [
+        {
+          "cell": "B2",
+          "row": 2,
+          "col": 2,
+          "formula": "=103.66*86.4",
+          "cached_value": 8956.224,
+          "label": "Q",
+          "number_format": "#,##0"
+        },
+        {
+          "cell": "B21",
+          "row": 21,
+          "col": 2,
+          "formula": "=+B20*0.4",
+          "cached_value": 20.240000000000002,
+          "label": "Am_e1",
+          "number_format": "General"
+        }
+      ],
+      "header_candidates": [
+        {
+          "cell": "A1",
+          "row": 1,
+          "col": 1,
+          "text": "Dados de Entrada"
+        },
+        {
+          "cell": "E1",
+          "row": 1,
+          "col": 5,
+          "text": "Resultados"
+        },
+        {
+          "cell": "A2",
+          "row": 2,
+          "col": 1,
+          "text": "Q"
+        },
+        {
+          "cell": "C2",
+          "row": 2,
+          "col": 3,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "D2",
+          "row": 2,
+          "col": 4,
+          "text": "Vazão afluente"
+        },
+        {
+          "cell": "E2",
+          "row": 2,
+          "col": 5,
+          "text": "SALR_DBO_T"
+        },
+        {
+          "cell": "G2",
+          "row": 2,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A3",
+          "row": 3,
+          "col": 1,
+          "text": "Temperatura de projeto"
+        },
+        {
+          "cell": "C3",
+          "row": 3,
+          "col": 3,
+          "text": "ºC"
+        },
+        {
+          "cell": "D3",
+          "row": 3,
+          "col": 4,
+          "text": "Temperatura Local"
+        },
+        {
+          "cell": "E3",
+          "row": 3,
+          "col": 5,
+          "text": "SALR_Anox_T"
+        },
+        {
+          "cell": "G3",
+          "row": 3,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A4",
+          "row": 4,
+          "col": 1,
+          "text": "OD_Anox"
+        },
+        {
+          "cell": "C4",
+          "row": 4,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D4",
+          "row": 4,
+          "col": 4,
+          "text": "OD na câmara anóxica"
+        },
+        {
+          "cell": "E4",
+          "row": 4,
+          "col": 5,
+          "text": "SALR_Aero_T"
+        },
+        {
+          "cell": "G4",
+          "row": 4,
+          "col": 7,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "A5",
+          "row": 5,
+          "col": 1,
+          "text": "Ko"
+        },
+        {
+          "cell": "C5",
+          "row": 5,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D5",
+          "row": 5,
+          "col": 4,
+          "text": "Constante de Inibição pelo OD"
+        },
+        {
+          "cell": "E5",
+          "row": 5,
+          "col": 5,
+          "text": "Fator_Inib_OD"
+        },
+        {
+          "cell": "E6",
+          "row": 6,
+          "col": 5,
+          "text": "R"
+        },
+        {
+          "cell": "A7",
+          "row": 7,
+          "col": 1,
+          "text": "Dados de Matéria Orgânica"
+        },
+        {
+          "cell": "E7",
+          "row": 7,
+          "col": 5,
+          "text": "Q_Rec"
+        },
+        {
+          "cell": "G7",
+          "row": 7,
+          "col": 7,
+          "text": "m³/dia"
+        },
+        {
+          "cell": "A8",
+          "row": 8,
+          "col": 1,
+          "text": "DBO entrada"
+        },
+        {
+          "cell": "C8",
+          "row": 8,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D8",
+          "row": 8,
+          "col": 4,
+          "text": "DBO afluente"
+        },
+        {
+          "cell": "E8",
+          "row": 8,
+          "col": 5,
+          "text": "N_in"
+        },
+        {
+          "cell": "G8",
+          "row": 8,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A9",
+          "row": 9,
+          "col": 1,
+          "text": "DBO saída"
+        },
+        {
+          "cell": "C9",
+          "row": 9,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D9",
+          "row": 9,
+          "col": 4,
+          "text": "DBO requerida no efluente"
+        },
+        {
+          "cell": "E9",
+          "row": 9,
+          "col": 5,
+          "text": "N_final calculado"
+        },
+        {
+          "cell": "G9",
+          "row": 9,
+          "col": 7,
+          "text": "mg/L"
+        },
+        {
+          "cell": "A10",
+          "row": 10,
+          "col": 1,
+          "text": "SALR_DBO_20"
+        },
+        {
+          "cell": "C10",
+          "row": 10,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D10",
+          "row": 10,
+          "col": 4,
+          "text": "SALR Máx DBO 20ºC"
+        },
+        {
+          "cell": "E10",
+          "row": 10,
+          "col": 5,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "A11",
+          "row": 11,
+          "col": 1,
+          "text": "Teta_DBO"
+        },
+        {
+          "cell": "D11",
+          "row": 11,
+          "col": 4,
+          "text": "Coeficiente de Temperatura DBO"
+        },
+        {
+          "cell": "E11",
+          "row": 11,
+          "col": 5,
+          "text": "Fator Monod Anox 1"
+        },
+        {
+          "cell": "E12",
+          "row": 12,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 1"
+        },
+        {
+          "cell": "A13",
+          "row": 13,
+          "col": 1,
+          "text": "Dados Anóxicos (reator 1 e 2)"
+        },
+        {
+          "cell": "E13",
+          "row": 13,
+          "col": 5,
+          "text": "SALR_Anox_Efetivo 2"
+        },
+        {
+          "cell": "A14",
+          "row": 14,
+          "col": 1,
+          "text": "N_final"
+        },
+        {
+          "cell": "C14",
+          "row": 14,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D14",
+          "row": 14,
+          "col": 4,
+          "text": "NO3 no efluente final"
+        },
+        {
+          "cell": "A15",
+          "row": 15,
+          "col": 1,
+          "text": "SALR_Anox_20"
+        },
+        {
+          "cell": "C15",
+          "row": 15,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "D15",
+          "row": 15,
+          "col": 4,
+          "text": "SALR Max Anóxico 20ºC"
+        },
+        {
+          "cell": "E15",
+          "row": 15,
+          "col": 5,
+          "text": "Resultados Anóxico (2 Estágios)"
+        },
+        {
+          "cell": "A16",
+          "row": 16,
+          "col": 1,
+          "text": "Teta_Anox"
+        },
+        {
+          "cell": "D16",
+          "row": 16,
+          "col": 4,
+          "text": "Coeficiente de Temperatura Anóxico"
+        },
+        {
+          "cell": "E16",
+          "row": 16,
+          "col": 5,
+          "text": "Area_Anox 1"
+        },
+        {
+          "cell": "G16",
+          "row": 16,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A17",
+          "row": 17,
+          "col": 1,
+          "text": "Ks_Nox"
+        },
+        {
+          "cell": "C17",
+          "row": 17,
+          "col": 3,
+          "text": "mgN/L"
+        },
+        {
+          "cell": "E17",
+          "row": 17,
+          "col": 5,
+          "text": "VolMídia_Anox 1"
+        },
+        {
+          "cell": "G17",
+          "row": 17,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E18",
+          "row": 18,
+          "col": 5,
+          "text": "VolTanque_Anox 1"
+        },
+        {
+          "cell": "G18",
+          "row": 18,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A19",
+          "row": 19,
+          "col": 1,
+          "text": "Dados Aeróbios (Amônia reatores 3 e 4)"
+        },
+        {
+          "cell": "D19",
+          "row": 19,
+          "col": 4,
+          "text": "Amônia na entrada do bloco aeróbio"
+        },
+        {
+          "cell": "E19",
+          "row": 19,
+          "col": 5,
+          "text": "Area_Anox 2"
+        },
+        {
+          "cell": "G19",
+          "row": 19,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A20",
+          "row": 20,
+          "col": 1,
+          "text": "Am_in"
+        },
+        {
+          "cell": "C20",
+          "row": 20,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D20",
+          "row": 20,
+          "col": 4,
+          "text": "Amônia na saída do Tanque 1"
+        },
+        {
+          "cell": "E20",
+          "row": 20,
+          "col": 5,
+          "text": "VolMídia_Anox  2"
+        },
+        {
+          "cell": "G20",
+          "row": 20,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A21",
+          "row": 21,
+          "col": 1,
+          "text": "Am_e1"
+        },
+        {
+          "cell": "C21",
+          "row": 21,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D21",
+          "row": 21,
+          "col": 4,
+          "text": "Amônia no efluente final"
+        },
+        {
+          "cell": "E21",
+          "row": 21,
+          "col": 5,
+          "text": "VolTanque_Anox 2"
+        },
+        {
+          "cell": "G21",
+          "row": 21,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A22",
+          "row": 22,
+          "col": 1,
+          "text": "Am_final"
+        },
+        {
+          "cell": "C22",
+          "row": 22,
+          "col": 3,
+          "text": "mg/L"
+        },
+        {
+          "cell": "D22",
+          "row": 22,
+          "col": 4,
+          "text": "SALR Max Aeróbia a 20ºC"
+        },
+        {
+          "cell": "A23",
+          "row": 23,
+          "col": 1,
+          "text": "SALR_Aero_20"
+        },
+        {
+          "cell": "C23",
+          "row": 23,
+          "col": 3,
+          "text": "g/m².dia"
+        },
+        {
+          "cell": "E23",
+          "row": 23,
+          "col": 5,
+          "text": "Resultados Aeróbios (2 Estágios)"
+        },
+        {
+          "cell": "A24",
+          "row": 24,
+          "col": 1,
+          "text": "Teta_Aero"
+        },
+        {
+          "cell": "E24",
+          "row": 24,
+          "col": 5,
+          "text": "Área_Tanque_Aero 1"
+        },
+        {
+          "cell": "G24",
+          "row": 24,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E25",
+          "row": 25,
+          "col": 5,
+          "text": "VolMídia_Aero 1"
+        },
+        {
+          "cell": "G25",
+          "row": 25,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A26",
+          "row": 26,
+          "col": 1,
+          "text": "Dados Físicos da Mídia Escolhida"
+        },
+        {
+          "cell": "D26",
+          "row": 26,
+          "col": 4,
+          "text": "Área específica protegida da mídia"
+        },
+        {
+          "cell": "E26",
+          "row": 26,
+          "col": 5,
+          "text": "VolTanque_Aero 1"
+        },
+        {
+          "cell": "G26",
+          "row": 26,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A27",
+          "row": 27,
+          "col": 1,
+          "text": "AP_m"
+        },
+        {
+          "cell": "C27",
+          "row": 27,
+          "col": 3,
+          "text": "m²/m³"
+        },
+        {
+          "cell": "D27",
+          "row": 27,
+          "col": 4,
+          "text": "Taxa de enchimento (ex: 50 para 50%)"
+        },
+        {
+          "cell": "E27",
+          "row": 27,
+          "col": 5,
+          "text": "Área_Tanque_Aero 2"
+        },
+        {
+          "cell": "G27",
+          "row": 27,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "A28",
+          "row": 28,
+          "col": 1,
+          "text": "Fr"
+        },
+        {
+          "cell": "C28",
+          "row": 28,
+          "col": 3,
+          "text": "%"
+        },
+        {
+          "cell": "E28",
+          "row": 28,
+          "col": 5,
+          "text": "VolMídia_Aero 2"
+        },
+        {
+          "cell": "G28",
+          "row": 28,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E29",
+          "row": 29,
+          "col": 5,
+          "text": "VolTanque_Aero 2"
+        },
+        {
+          "cell": "G29",
+          "row": 29,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "A30",
+          "row": 30,
+          "col": 1,
+          "text": "Objetivo do processo"
+        },
+        {
+          "cell": "A31",
+          "row": 31,
+          "col": 1,
+          "text": "Remoção apenas de DBO?"
+        },
+        {
+          "cell": "B31",
+          "row": 31,
+          "col": 2,
+          "text": "SIM"
+        },
+        {
+          "cell": "E31",
+          "row": 31,
+          "col": 5,
+          "text": "Resultados Área Total"
+        },
+        {
+          "cell": "A32",
+          "row": 32,
+          "col": 1,
+          "text": "Estágios da Desnitrificação:"
+        },
+        {
+          "cell": "E32",
+          "row": 32,
+          "col": 5,
+          "text": "Area_Global"
+        },
+        {
+          "cell": "G32",
+          "row": 32,
+          "col": 7,
+          "text": "m²"
+        },
+        {
+          "cell": "E33",
+          "row": 33,
+          "col": 5,
+          "text": "VolTotal_Mídia"
+        },
+        {
+          "cell": "G33",
+          "row": 33,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "E34",
+          "row": 34,
+          "col": 5,
+          "text": "VolTotal_Tanques"
+        },
+        {
+          "cell": "G34",
+          "row": 34,
+          "col": 7,
+          "text": "m³"
+        },
+        {
+          "cell": "D36",
+          "row": 36,
+          "col": 4,
+          "text": "Verificação do SALR adotado"
+        },
+        {
+          "cell": "D37",
+          "row": 37,
+          "col": 4,
+          "text": "OK - SALR DBO real = 7,00 <= SALR DBO projeto = 7,00 gDBO/m².d"
+        },
+        {
+          "cell": "D38",
+          "row": 38,
+          "col": 4,
+          "text": "N/A - Sem carga ou área anóxica aplicável"
+        },
+        {
+          "cell": "D39",
+          "row": 39,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 1"
+        },
+        {
+          "cell": "D40",
+          "row": 40,
+          "col": 4,
+          "text": "N/A - Modo apenas DBO, sem nitrificação no Aeróbio 2"
+        },
+        {
+          "cell": "A46",
+          "row": 46,
+          "col": 1,
+          "text": "SALR - Surface Area Loading Rate (Taxa de Carga aplicada pela área superficial)"
+        },
+        {
+          "cell": "A47",
+          "row": 47,
+          "col": 1,
+          "text": "OBS"
+        },
+        {
+          "cell": "A48",
+          "row": 48,
+          "col": 1,
+          "text": "Se somente DBO - Escolher SIM no objetivo do processo"
+        },
+        {
+          "cell": "A52",
+          "row": 52,
+          "col": 1,
+          "text": "Recirculação de nitrato limitada a 400%"
+        },
+        {
+          "cell": "A54",
+          "row": 54,
+          "col": 1,
+          "text": "para temperaturas maiores os valores adotados são os de 20ºC informados"
+        }
+      ]
+    }
+  ],
+  "defined_names": [],
+  "summary": {
+    "total_sheets": 6,
+    "total_formulas": 7,
+    "total_inputs": 189,
+    "total_tables": 0
+  }
+}
