@@ -2,17 +2,16 @@
 # -*- coding: utf-8 -*-
 """
 =============================================================================
-APP STREAMLIT - GESTOR & SIMULADOR DE CENÁRIOS MBBR PERSONALIZADOS
+APP STREAMLIT - GESTOR E EDITOR DE TODOS OS CENÁRIOS MBBR
 =============================================================================
-Permite criar, editar, duplicar, comparar e exportar múltiplos cenários de
-dimensionamento de ETE por MBBR com conjunto completo de dados de entrada.
+Permite editar 100% dos parâmetros de qualquer cenário existente (CEN 01, 02, 03,
+ou novos), criar novos cenários, duplicar e comparar dinamicamente em tempo real.
 =============================================================================
 """
 
 import streamlit as st
 import pandas as pd
 import json
-import io
 import os
 import sys
 
@@ -28,7 +27,7 @@ from query_agent import (
 
 # 1. Configuração da Página
 st.set_page_config(
-    page_title="Agente MBBR-SALR | Gestor de Cenários & ETE",
+    page_title="Agente MBBR-SALR | Editor de Cenários & ETE",
     page_icon="💧",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -71,15 +70,6 @@ st.markdown("""
         letter-spacing: 0.5px;
     }
 
-    /* Container de Criação de Cenários */
-    .scenario-box {
-        background-color: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 10px;
-        padding: 18px;
-        margin-bottom: 20px;
-    }
-    
     div.stButton > button {
         border-radius: 8px;
         font-weight: 500;
@@ -89,7 +79,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# 3. Inicialização do Gerenciador de Cenários no Session State
+# 3. Inicialização dos Cenários no Session State
 def get_default_scenarios():
     return [
         {
@@ -130,14 +120,17 @@ def get_default_scenarios():
 if "scenarios" not in st.session_state:
     st.session_state.scenarios = get_default_scenarios()
 
+if "selected_scenario_idx" not in st.session_state:
+    st.session_state.selected_scenario_idx = 0
+
 if "messages" not in st.session_state:
     st.session_state.messages = [
         {
             "role": "assistant",
             "content": (
                 "👋 Olá! Sou o **Agente de Engenharia MBBR-SALR**.\n\n"
-                "Agora você pode **criar e personalizar múltiplos cenários** com todo o set de dados de entrada na aba **'🗂️ Gerenciador de Cenários'**, "
-                "ou conversar comigo para tirar dúvidas e simular cenários rapidamente."
+                "Agora **todos os cenários são 100% editáveis** na aba **'🛠️ Editor de Cenários'**. "
+                "Você pode alterar qualquer variável de qualquer cenário, criar novos cenários ou fazer perguntas técnicas no chat."
             )
         }
     ]
@@ -150,15 +143,31 @@ with st.sidebar:
     st.caption("Planilha Base: `CÁLCULOS_MBBR-SALR-REV00a`")
     
     st.markdown("---")
-    st.subheader(f"📁 Cenários Salvos ({len(st.session_state.scenarios)})")
-    for sc in st.session_state.scenarios:
-        st.write(f"• **{sc['nome']}**")
+    st.subheader(f"📁 Cenários Ativos ({len(st.session_state.scenarios)})")
+    for idx, sc in enumerate(st.session_state.scenarios):
+        is_sel = (idx == st.session_state.selected_scenario_idx)
+        prefix = "👉 " if is_sel else "• "
+        st.write(f"{prefix}**{sc['nome']}** ({sc['params']['Temp']:.1f}ºC | {sc['params']['Q']:,.0f} m³/d)")
 
     st.markdown("---")
-    if st.button("🔄 Restaurar Cenários Originais", use_container_width=True):
-        st.session_state.scenarios = get_default_scenarios()
-        st.success("Cenários restaurados!")
-        st.rerun()
+    col_s1, col_s2 = st.columns(2)
+    with col_s1:
+        if st.button("➕ Novo Cenário", use_container_width=True):
+            novo_id = f"CEN_{len(st.session_state.scenarios)+1:02d}"
+            novo_cen = {
+                "id": novo_id,
+                "nome": f"Cenário {len(st.session_state.scenarios)+1}",
+                "params": st.session_state.scenarios[-1]["params"].copy()
+            }
+            st.session_state.scenarios.append(novo_cen)
+            st.session_state.selected_scenario_idx = len(st.session_state.scenarios) - 1
+            st.rerun()
+
+    with col_s2:
+        if st.button("🔄 Restaurar", use_container_width=True, help="Restaura os 3 cenários originais"):
+            st.session_state.scenarios = get_default_scenarios()
+            st.session_state.selected_scenario_idx = 0
+            st.rerun()
 
     if st.button("🗑️ Limpar Chat", use_container_width=True):
         st.session_state.messages = []
@@ -173,13 +182,13 @@ with st.sidebar:
 
 
 # 5. Cabeçalho Principal
-st.markdown('<div class="main-title">💧 Gestor de Cenários & Dimensionamento MBBR-SALR</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">Crie, personalize e compare múltiplos cenários operacionais com recálculo cinético instantâneo</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-title">💧 Gestor & Editor de Cenários MBBR-SALR</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-title">Edite qualquer parâmetro de todos os cenários da ETE, crie novas configurações e compare em tempo real</div>', unsafe_allow_html=True)
 
 
 # 6. Abas Principais
-tab_gestor, tab_comparativo, tab_chat, tab_referencias = st.tabs([
-    "🗂️ Criar / Editar Cenários",
+tab_editor, tab_comparativo, tab_chat, tab_referencias = st.tabs([
+    "🛠️ Editor de Cenários (100% Editável)",
     "📊 Matriz Comparativa & Gráficos",
     "💬 Chat com o Agente",
     "📖 Base Normativa & Metodologia"
@@ -187,143 +196,192 @@ tab_gestor, tab_comparativo, tab_chat, tab_referencias = st.tabs([
 
 
 # -----------------------------------------------------------------------------
-# ABA 1: CRIADOR E EDITOR DE CENÁRIOS COM SET COMPLETO DE ENTRADA
+# ABA 1: EDITOR DE TODOS OS CENÁRIOS (100% EDITÁVEL)
 # -----------------------------------------------------------------------------
-with tab_gestor:
-    st.subheader("➕ Criar Novo Cenário de Dimensionamento")
-    st.markdown("Abra o conjunto completo de variáveis de processo para gerar um novo cenário personalizado:")
+with tab_editor:
+    st.subheader("🛠️ Selecione e Edite os Dados de Entrada do Cenário")
 
-    # Opção de Clonar de um Cenário Existente
-    nomes_cenarios = [s["nome"] for s in st.session_state.scenarios]
-    template_idx = st.selectbox("📋 Preencher com base em um cenário existente (opcional):", ["-- Novo em Branco (Padrão) --"] + nomes_cenarios)
+    # Seletor do Cenário a ser Editado
+    lista_nomes = [f"{i+1}. {s['nome']}" for i, s in enumerate(st.session_state.scenarios)]
     
-    base_params = st.session_state.scenarios[2]["params"].copy() # CEN 03 padrão
-    if template_idx != "-- Novo em Branco (Padrão) --":
-        for s in st.session_state.scenarios:
-            if s["nome"] == template_idx:
-                base_params = s["params"].copy()
-                break
+    # Garantir índice válido
+    if st.session_state.selected_scenario_idx >= len(st.session_state.scenarios):
+        st.session_state.selected_scenario_idx = 0
 
-    with st.expander("🛠️ Formulário Completo de Dados de Entrada", expanded=True):
-        with st.form("form_novo_cenario"):
-            col_id1, col_id2 = st.columns([2, 1])
-            with col_id1:
-                novo_nome = st.text_input("🏷️ Nome do Cenário", value=f"Cenário Customizado {len(st.session_state.scenarios) + 1}", help="Ex: Cenário Verão, Ampliação 2035, etc.")
-            with col_id2:
-                novo_modo_dbo = st.selectbox("🎯 Objetivo do Processo", ["Apenas DBO (Carbonáceo)", "DBO + Nitrificação / Desnitrificação"])
-                is_apenas_dbo = (novo_modo_dbo == "Apenas DBO (Carbonáceo)")
+    col_sel1, col_sel2, col_sel3 = st.columns([3, 1, 1])
+    with col_sel1:
+        sel_nome = st.selectbox(
+            "📌 Escolha o cenário para editar os dados:",
+            options=range(len(st.session_state.scenarios)),
+            format_func=lambda x: lista_nomes[x],
+            index=st.session_state.selected_scenario_idx
+        )
+        st.session_state.selected_scenario_idx = sel_nome
 
-            st.markdown("---")
-            col_f1, col_f2, col_f3 = st.columns(3)
+    with col_sel2:
+        if st.button("📋 Duplicar Cenário", use_container_width=True):
+            cen_atual = st.session_state.scenarios[st.session_state.selected_scenario_idx]
+            novo_cen = {
+                "id": f"CEN_{len(st.session_state.scenarios)+1:02d}",
+                "nome": f"{cen_atual['nome']} (Cópia)",
+                "params": cen_atual["params"].copy()
+            }
+            st.session_state.scenarios.append(novo_cen)
+            st.session_state.selected_scenario_idx = len(st.session_state.scenarios) - 1
+            st.success("Cenário duplicado!")
+            st.rerun()
 
-            # Bloco 1: Hidráulica e Temperatura
-            with col_f1:
-                st.markdown("##### 🌊 1. Hidráulica & Temperatura")
-                novo_q = st.number_input("Vazão Afluente Q (m³/dia)", min_value=10.0, max_value=500000.0, value=float(base_params["Q"]), step=500.0)
-                st.caption(f"Vazão em L/s: **{novo_q/86.4:,.2f} L/s**")
-                novo_temp = st.number_input("Temperatura de Projeto (ºC)", min_value=1.0, max_value=40.0, value=float(base_params["Temp"]), step=0.5)
-                novo_od_anox = st.number_input("OD na Zona Anóxica (mg/L)", min_value=0.0, max_value=5.0, value=float(base_params.get("OD_Anox", 0.0)), step=0.1)
-                novo_ko = st.number_input("Constante Inibição Ko (mg/L)", min_value=0.01, max_value=2.0, value=float(base_params.get("Ko", 0.2)), step=0.05)
-
-            # Bloco 2: Matéria Orgânica e Nitrogênio
-            with col_f2:
-                st.markdown("##### 🧪 2. Cargas e Metas de Efluente")
-                novo_dbo_in = st.number_input("DBO Afluente (mg/L)", min_value=10.0, max_value=5000.0, value=float(base_params["DBO_in"]), step=10.0)
-                novo_dbo_out = st.number_input("DBO Meta no Efluente (mg/L)", min_value=1.0, max_value=100.0, value=float(base_params["DBO_out"]), step=1.0)
-                novo_salr_dbo = st.number_input("SALR Máx DBO a 20ºC (g/m²·d)", min_value=1.0, max_value=30.0, value=float(base_params["SALR_DBO_20"]), step=0.5)
-                novo_teta_dbo = st.number_input("θ Arrhenius DBO", min_value=1.00, max_value=1.15, value=float(base_params.get("Theta_DBO", 1.04)), step=0.01)
-
-                if not is_apenas_dbo:
-                    st.markdown("---")
-                    novo_am_in = st.number_input("Amônia Afluente NH₄ (mg/L)", min_value=1.0, max_value=200.0, value=float(base_params.get("Am_in", 50.6)), step=1.0)
-                    novo_am_final = st.number_input("Amônia Meta no Efluente (mg/L)", min_value=0.5, max_value=50.0, value=float(base_params.get("Am_final", 20.0)), step=1.0)
-                    novo_salr_aero = st.number_input("SALR Máx Aeróbio a 20ºC (g/m²·d)", min_value=0.1, max_value=5.0, value=float(base_params.get("SALR_Aero_20", 0.6)), step=0.1)
-                else:
-                    novo_am_in = 50.6
-                    novo_am_final = 20.0
-                    novo_salr_aero = 0.6
-
-            # Bloco 3: Biomídia e Desnitrificação
-            with col_f3:
-                st.markdown("##### 🧱 3. Biomídia & Configuração")
-                novo_apm = st.number_input("Área Específica Protegida AP_m (m²/m³)", min_value=100.0, max_value=2000.0, value=float(base_params["AP_m"]), step=50.0)
-                novo_fr = st.number_input("Taxa de Enchimento Fr (%)", min_value=10.0, max_value=80.0, value=float(base_params["Fr"]), step=5.0)
-
-                if not is_apenas_dbo:
-                    st.markdown("---")
-                    novo_n_final = st.number_input("Nitrato Meta no Efluente NO₃ (mg/L)", min_value=1.0, max_value=50.0, value=float(base_params.get("N_final", 10.0)), step=1.0)
-                    novo_salr_anox = st.number_input("SALR Máx Anóxico a 20ºC (g/m²·d)", min_value=0.5, max_value=10.0, value=float(base_params.get("SALR_Anox_20", 1.5)), step=0.1)
-                    novo_estagios_anox = st.selectbox("Estágios Anóxicos", [1, 2], index=0)
-                else:
-                    novo_n_final = 10.0
-                    novo_salr_anox = 1.5
-                    novo_estagios_anox = 1
-
-            salvar_btn = st.form_submit_button("💾 Salvar e Calcular Cenário", use_container_width=True)
-
-            if salvar_btn:
-                novo_cenario = {
-                    "id": f"CEN_{len(st.session_state.scenarios)+1:02d}",
-                    "nome": novo_nome,
-                    "params": {
-                        "Q": novo_q,
-                        "Temp": novo_temp,
-                        "OD_Anox": novo_od_anox,
-                        "Ko": novo_ko,
-                        "DBO_in": novo_dbo_in,
-                        "DBO_out": novo_dbo_out,
-                        "SALR_DBO_20": novo_salr_dbo,
-                        "Theta_DBO": novo_teta_dbo,
-                        "N_final": novo_n_final,
-                        "SALR_Anox_20": novo_salr_anox,
-                        "Theta_Anox": 1.04,
-                        "Ks_NOx": 0.5,
-                        "Am_in": novo_am_in,
-                        "Am_final": novo_am_final,
-                        "SALR_Aero_20": novo_salr_aero,
-                        "Theta_Aero": 1.07,
-                        "AP_m": novo_apm,
-                        "Fr": novo_fr,
-                        "Modo_Apenas_DBO": is_apenas_dbo,
-                        "Estagios_Anoxicos": novo_estagios_anox
-                    }
-                }
-                st.session_state.scenarios.append(novo_cenario)
-                st.success(f"✅ Cenário '{novo_nome}' adicionado e calculado com sucesso!")
+    with col_sel3:
+        if len(st.session_state.scenarios) > 1:
+            if st.button("🗑️ Excluir Cenário", use_container_width=True):
+                st.session_state.scenarios.pop(st.session_state.selected_scenario_idx)
+                st.session_state.selected_scenario_idx = max(0, st.session_state.selected_scenario_idx - 1)
+                st.success("Cenário excluído!")
                 st.rerun()
 
-    # Gerenciamento / Exclusão de Cenários Existentes
+    cenario_atual = st.session_state.scenarios[st.session_state.selected_scenario_idx]
+    params = cenario_atual["params"]
+
     st.markdown("---")
-    st.subheader("📋 Cenários Ativos")
+
+    # Formulário de Edição do Cenário Selecionado
+    with st.form(key=f"form_edit_cen_{st.session_state.selected_scenario_idx}"):
+        col_hdr1, col_hdr2 = st.columns([2, 1])
+        with col_hdr1:
+            edit_nome = st.text_input("🏷️ Nome do Cenário", value=cenario_atual["nome"])
+        with col_hdr2:
+            edit_modo_str = st.selectbox(
+                "🎯 Modo de Operação",
+                ["Apenas DBO (Carbonáceo)", "DBO + Nitrificação / Desnitrificação"],
+                index=0 if params.get("Modo_Apenas_DBO", True) else 1
+            )
+            is_apenas_dbo = (edit_modo_str == "Apenas DBO (Carbonáceo)")
+
+        st.markdown("---")
+        col1, col2, col3 = st.columns(3)
+
+        # Coluna 1: Hidráulica & Temperatura
+        with col1:
+            st.markdown("##### 🌊 1. Dados Hidráulicos & Cinética")
+            edit_q = st.number_input("Vazão Afluente Q (m³/dia)", min_value=1.0, max_value=1000000.0, value=float(params["Q"]), step=100.0)
+            st.caption(f"Vazão Instantânea: **{edit_q/86.4:,.2f} L/s**")
+            edit_temp = st.number_input("Temperatura de Projeto (ºC)", min_value=1.0, max_value=45.0, value=float(params["Temp"]), step=0.5)
+            edit_od_anox = st.number_input("OD Anóxico Residual (mg/L)", min_value=0.0, max_value=10.0, value=float(params.get("OD_Anox", 0.0)), step=0.1)
+            edit_ko = st.number_input("Constante de Inibição Ko (mg/L)", min_value=0.01, max_value=5.0, value=float(params.get("Ko", 0.2)), step=0.05)
+
+        # Coluna 2: DBO e Nitrogênio
+        with col2:
+            st.markdown("##### 🧪 2. Cargas e Metas de Efluente")
+            edit_dbo_in = st.number_input("DBO Afluente (mg/L)", min_value=1.0, max_value=10000.0, value=float(params["DBO_in"]), step=10.0)
+            edit_dbo_out = st.number_input("DBO Meta no Efluente (mg/L)", min_value=0.5, max_value=500.0, value=float(params["DBO_out"]), step=1.0)
+            edit_salr_dbo = st.number_input("SALR Máx DBO a 20ºC (g/m²·d)", min_value=0.5, max_value=50.0, value=float(params["SALR_DBO_20"]), step=0.5)
+            edit_teta_dbo = st.number_input("θ Arrhenius DBO", min_value=1.00, max_value=1.20, value=float(params.get("Theta_DBO", 1.04)), step=0.01)
+
+            if not is_apenas_dbo:
+                st.markdown("---")
+                edit_am_in = st.number_input("Amônia Afluente NH₄ (mg/L)", min_value=1.0, max_value=500.0, value=float(params.get("Am_in", 50.6)), step=1.0)
+                edit_am_final = st.number_input("Amônia Meta no Efluente (mg/L)", min_value=0.1, max_value=100.0, value=float(params.get("Am_final", 20.0)), step=1.0)
+                edit_salr_aero = st.number_input("SALR Máx Aeróbio a 20ºC (g/m²·d)", min_value=0.05, max_value=10.0, value=float(params.get("SALR_Aero_20", 0.6)), step=0.05)
+                edit_teta_aero = st.number_input("θ Arrhenius Aeróbio", min_value=1.00, max_value=1.20, value=float(params.get("Theta_Aero", 1.07)), step=0.01)
+            else:
+                edit_am_in = params.get("Am_in", 50.6)
+                edit_am_final = params.get("Am_final", 20.0)
+                edit_salr_aero = params.get("SALR_Aero_20", 0.6)
+                edit_teta_aero = params.get("Theta_Aero", 1.07)
+
+        # Coluna 3: Biomídia e Desnitrificação
+        with col3:
+            st.markdown("##### 🧱 3. Biomídia & Configuração")
+            edit_apm = st.number_input("Área Específica Protegida AP_m (m²/m³)", min_value=50.0, max_value=3000.0, value=float(params["AP_m"]), step=50.0)
+            edit_fr = st.number_input("Taxa de Enchimento Fr (%)", min_value=10.0, max_value=85.0, value=float(params["Fr"]), step=5.0)
+
+            if not is_apenas_dbo:
+                st.markdown("---")
+                edit_n_final = st.number_input("Nitrato Meta no Efluente NO₃ (mg/L)", min_value=0.5, max_value=100.0, value=float(params.get("N_final", 10.0)), step=1.0)
+                edit_salr_anox = st.number_input("SALR Máx Anóxico a 20ºC (g/m²·d)", min_value=0.1, max_value=20.0, value=float(params.get("SALR_Anox_20", 1.5)), step=0.1)
+                edit_estagios_anox = st.selectbox("Estágios Anóxicos", [1, 2], index=0 if params.get("Estagios_Anoxicos", 1) == 1 else 1)
+            else:
+                edit_n_final = params.get("N_final", 10.0)
+                edit_salr_anox = params.get("SALR_Anox_20", 1.5)
+                edit_estagios_anox = params.get("Estagios_Anoxicos", 1)
+
+        salvar_alteracoes = st.form_submit_button("💾 Salvar Alterações e Recalcular Este Cenário", use_container_width=True)
+
+        if salvar_alteracoes:
+            cenario_atual["nome"] = edit_nome
+            cenario_atual["params"] = {
+                "Q": edit_q,
+                "Temp": edit_temp,
+                "OD_Anox": edit_od_anox,
+                "Ko": edit_ko,
+                "DBO_in": edit_dbo_in,
+                "DBO_out": edit_dbo_out,
+                "SALR_DBO_20": edit_salr_dbo,
+                "Theta_DBO": edit_teta_dbo,
+                "N_final": edit_n_final,
+                "SALR_Anox_20": edit_salr_anox,
+                "Theta_Anox": 1.04,
+                "Ks_NOx": 0.5,
+                "Am_in": edit_am_in,
+                "Am_final": edit_am_final,
+                "SALR_Aero_20": edit_salr_aero,
+                "Theta_Aero": edit_teta_aero,
+                "AP_m": edit_apm,
+                "Fr": edit_fr,
+                "Modo_Apenas_DBO": is_apenas_dbo,
+                "Estagios_Anoxicos": edit_estagios_anox
+            }
+            st.success(f"✅ Cenário '{edit_nome}' atualizado e recalculado com sucesso!")
+            st.rerun()
+
+    # Exibição Imediata dos Resultados do Cenário Selecionado
+    res_atual = dimensionar_mbbr(**cenario_atual["params"])
+    st.markdown("### 🎯 Resultados Calculados para este Cenário:")
     
-    for i, sc in enumerate(st.session_state.scenarios):
-        with st.expander(f"📌 {sc['nome']}", expanded=False):
-            res_sc = dimensionar_mbbr(**sc["params"])
-            col_sc1, col_sc2, col_sc3, col_sc4 = st.columns(4)
-            with col_sc1:
-                st.write(f"**Vazão Q:** {sc['params']['Q']:,.2f} m³/d")
-                st.write(f"**Temperatura:** {sc['params']['Temp']:.1f} ºC")
-            with col_sc2:
-                st.write(f"**DBO in:** {sc['params']['DBO_in']:.1f} mg/L")
-                st.write(f"**SALR DBO:** {res_sc['taxas_corrigidas']['SALR_DBO_T']:.2f} g/m²·d")
-            with col_sc3:
-                st.write(f"**Vol. Mídia:** {res_sc['volumes_midia_m3']['VolTotal_Midia']:,.2f} m³")
-                st.write(f"**Vol. Tanques:** {res_sc['volumes_tanques_m3']['VolTotal_Tanques']:,.2f} m³")
-            with col_sc4:
-                st.write(f"**TDH:** {res_sc['desempenho']['TDH_horas']:.2f} h")
-                if len(st.session_state.scenarios) > 1:
-                    if st.button(f"🗑️ Excluir", key=f"del_{i}"):
-                        st.session_state.scenarios.pop(i)
-                        st.rerun()
+    kpi1, kpi2, kpi3, kpi4 = st.columns(4)
+    with kpi1:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-label">Área Total de Mídia</div>
+            <div class="metric-value">{res_atual['areas_m2']['Area_Global']:,.1f} m²</div>
+            <small style="color:#64748b;">SALR Corrigido: {res_atual['taxas_corrigidas']['SALR_DBO_T']:.2f} g/m²·d</small>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with kpi2:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-label">Volume de Biomídia</div>
+            <div class="metric-value">{res_atual['volumes_midia_m3']['VolTotal_Midia']:,.1f} m³</div>
+            <small style="color:#64748b;">Enchimento (Fr): {cenario_atual['params']['Fr']:.0f}%</small>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with kpi3:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-label">Volume Total de Tanques</div>
+            <div class="metric-value">{res_atual['volumes_tanques_m3']['VolTotal_Tanques']:,.1f} m³</div>
+            <small style="color:#64748b;">Obra Civil Necessária</small>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with kpi4:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-label">Tempo de Detenção (TDH)</div>
+            <div class="metric-value">{res_atual['desempenho']['TDH_horas']:.2f} horas</div>
+            <small style="color:#16a34a;">Status: {res_atual['desempenho']['verificacao_salr']}</small>
+        </div>
+        """, unsafe_allow_html=True)
 
 
 # -----------------------------------------------------------------------------
 # ABA 2: MATRIZ COMPARATIVA GERAL & GRÁFICOS
 # -----------------------------------------------------------------------------
 with tab_comparativo:
-    st.subheader("📊 Matriz Comparativa de Todos os Cenários Criados")
+    st.subheader(f"📊 Matriz Comparativa de Todos os {len(st.session_state.scenarios)} Cenários")
     
-    # Montar DataFrame com todos os cenários cadastrados
     linhas_tabela = []
     for sc in st.session_state.scenarios:
         calc = dimensionar_mbbr(**sc["params"])
@@ -331,6 +389,7 @@ with tab_comparativo:
             "Cenário": sc["nome"],
             "Temp. (ºC)": sc["params"]["Temp"],
             "Vazão Q (m³/d)": sc["params"]["Q"],
+            "Vazão (L/s)": sc["params"]["Q"] / 86.4,
             "DBO in (mg/L)": sc["params"]["DBO_in"],
             "SALR DBO (g/m²·d)": calc["taxas_corrigidas"]["SALR_DBO_T"],
             "AP_m (m²/m³)": sc["params"]["AP_m"],
@@ -339,7 +398,7 @@ with tab_comparativo:
             "Volume Mídia Total (m³)": calc["volumes_midia_m3"]["VolTotal_Midia"],
             "Volume Tanques Total (m³)": calc["volumes_tanques_m3"]["VolTotal_Tanques"],
             "TDH (horas)": calc["desempenho"]["TDH_horas"],
-            "Status SALR": calc["desempenho"]["verificacao_salr"]
+            "Status": calc["desempenho"]["verificacao_salr"]
         })
 
     df_cenarios = pd.DataFrame(linhas_tabela)
@@ -348,6 +407,7 @@ with tab_comparativo:
         df_cenarios.style.format({
             "Temp. (ºC)": "{:.1f}",
             "Vazão Q (m³/d)": "{:,.2f}",
+            "Vazão (L/s)": "{:,.1f}",
             "DBO in (mg/L)": "{:.1f}",
             "SALR DBO (g/m²·d)": "{:.2f}",
             "AP_m (m²/m³)": "{:.0f}",
@@ -360,7 +420,7 @@ with tab_comparativo:
         use_container_width=True
     )
 
-    # Botão de Exportação CSV / Excel
+    # Exportação CSV
     csv_data = df_cenarios.to_csv(index=False).encode('utf-8')
     st.download_button(
         label="📥 Baixar Matriz de Cenários (CSV)",
@@ -372,7 +432,7 @@ with tab_comparativo:
 
     # Gráficos de Visualização Comparativa
     st.markdown("---")
-    st.subheader("📈 Gráficos Comparativos de Volumes e Áreas")
+    st.subheader("📈 Gráficos Comparativos")
     
     col_g1, col_g2 = st.columns(2)
     with col_g1:
@@ -381,7 +441,7 @@ with tab_comparativo:
         st.bar_chart(grafico_vol)
 
     with col_g2:
-        st.markdown("##### Área Superficial Protegida de Biomídia Requerida (m²)")
+        st.markdown("##### Área Superficial Protegida Requerida (m²)")
         grafico_area = df_cenarios[["Cenário", "Área Mídia Total (m²)"]].set_index("Cenário")
         st.bar_chart(grafico_area)
 
